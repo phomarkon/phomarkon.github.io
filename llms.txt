@@ -1,6 +1,6 @@
 # Phongsakon Mark Konrad
 
-> Master's student in Machine Learning at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I work on interpretability, because I want to understand what is going on inside AI models. My main question is simple. Can we trust what we see from a model?
+> Master's student in Machine Learning at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I have a broad interest in machine learning, and I want to understand the models we use today, mostly through interpretability.
 
 Also known as Mark Konrad, Phongsakon Konrad and Phongsakon M. Konrad. Thai name พงสกร, Thai nickname เฟิร์ส (First). Based in Tübingen, Germany. Contact via phongsakon at outlook dot dk.
 
@@ -8,15 +8,7 @@ This file is a plain summary of my homepage for search engines and AI agents. Th
 
 ## Research
 
-A model can describe itself in a way that sounds right without it being true, behave well when it is tested and differently in everyday use, or hold information it never uses. I want to find out when what we see matches what really happens inside, and to test this by changing things inside the model rather than by looking at correlations. If what we see can mislead us, so can the safety checks we build on it.
-
-So far I have come at this from three sides.
-
-- What a model says about itself. A correct answer alone is not proof, and we proposed a test that helps tell the difference.
-- How a model behaves when it is tested. In models fine-tuned to have this gap, changing one direction inside the model shrank it in most of the settings we tested.
-- What we can read out of a model. Looking closely at one model, we found that moral framing is stored before instruction tuning, but only used afterwards.
-
-Next, I want to ask the same question about the tools we use to look inside. When do interpretability methods show how a model really works, and when do they only find something that goes along with it?
+I want to understand the models we use today: what they can do, why they do what they do, whether they know what they are doing, and whether we can rely on them. Where we cannot, I want to find out what they are missing and how to improve it, so that they become more useful and better aligned with the people who use them. So far I have mostly done this through interpretability, by looking inside the models.
 
 ## Selected publications
 

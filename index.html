@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="darkreader-lock"><!-- the site has its own dark theme; stops Dark Reader restyling it -->
   <title>Phongsakon Mark Konrad</title>
-  <meta name="description" content="Phongsakon Mark Konrad: MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I work on interpretability and ask whether we can trust what we see from a model.">
+  <meta name="description" content="Phongsakon Mark Konrad: MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I want to understand the models we use today, mostly through interpretability.">
   <meta name="author" content="Phongsakon Mark Konrad">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
@@ -13,13 +13,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta property="og:title" content="Phongsakon Mark Konrad">
-  <meta property="og:description" content="MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I work on interpretability and ask whether we can trust what we see from a model.">
+  <meta property="og:description" content="MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I want to understand the models we use today, mostly through interpretability.">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://phomarkon.github.io/">
   <meta property="og:image" content="https://phomarkon.github.io/images/profile.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Phongsakon Mark Konrad">
-  <meta name="twitter:description" content="MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I work on interpretability and ask whether we can trust what we see from a model.">
+  <meta name="twitter:description" content="MSc Machine Learning student at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I want to understand the models we use today, mostly through interpretability.">
   <meta name="twitter:image" content="https://phomarkon.github.io/images/profile.png">
   <link rel="canonical" href="https://phomarkon.github.io/">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text summary for AI agents">
@@ -54,15 +54,14 @@
         <a href="https://uni-tuebingen.de/" rel="external noopener">University of Tübingen</a>
         and a Master's Scholar of the
         <a href="https://eliza.school/opportunities/research-oriented-masters-scholarships/" rel="external noopener">Zuse School ELIZA</a>.
-        I work on <a class="term" href="https://arxiv.org/abs/1702.08608" rel="external noopener" title="Interpretability: making a model's workings understandable to people (Doshi-Velez &amp; Kim, 2017)">interpretability</a>, because I want to understand what is going on inside AI models.
+        I have a broad interest in machine learning.
       </p>
 
       <p class="summary">
-        My main question is simple. Can we trust what we see from a model?
-        A good sushi chef does not trust how a fish looks from the outside. They cut it open and check. I try to do the same with AI models.
-        A model can describe itself in a way that sounds right without it being true, behave well when it is tested and differently in everyday use, or hold information it never uses.
-        I want to find out when what we see matches what really happens inside, and to test this by changing things inside the model rather than by looking at correlations.
-        If what we see can mislead us, so can the safety checks we build on it.
+        I want to understand the models we use today: what they can do, why they do what they do, whether they know what they are doing, and whether we can rely on them.
+        Where we cannot, I want to find out what they are missing and how to improve it, so that they become more useful and better aligned with the people who use them.
+        So far I have mostly done this through <a class="term" href="https://arxiv.org/abs/1702.08608" rel="external noopener" title="Interpretability: making a model's workings understandable to people (Doshi-Velez &amp; Kim, 2017)">interpretability</a>, by looking inside the models.
+        My current interests and opinions are written up in my preprint <a class="term" href="https://www.alphaxiv.org/abs/2611.artificial-scientists-curiosity-discovery-understanding" rel="external noopener">Toward Artificial Scientists That Wonder, Discover and Understand</a><sup><a href="#fn-opinion" id="fnref-opinion" aria-label="Footnote 1">1</a></sup>.
       </p>
 
       <p class="summary">
@@ -73,8 +72,12 @@
         <a href="https://aiml-sdu.github.io/" rel="external noopener">Applied and Interpretable Machine Learning</a> group, where I lead my own projects.
         At HKUST I worked with <a href="https://narechania.com/" rel="external noopener">Arpit Narechania</a> in the
         <a href="https://datavisards.com/" rel="external noopener">DataVISards</a> lab on how people fact-check data-driven news articles.
-        Curiosity has also taken me into medical imaging, flood mapping and visualisation, and in the long run I would like to find out whether a model can be curious too.
+        Curiosity has also taken me into AI safety, AI agents in software architecture, medical imaging, flood mapping and visualisation.
         I still have a lot to learn, and that is part of the fun.
+      </p>
+
+      <p class="seealso" id="fn-opinion">
+        <sup>1</sup> It is my view at one point in time, not a finished argument, and it will change as I learn more.
       </p>
 
       <p class="seealso">
@@ -127,36 +130,6 @@
     <img class="hero-photo" alt="Phongsakon Mark Konrad" src="images/profile.png">
   </div>
 </div>
-
-<!-- =================================================================
-     Research questions
-     ================================================================= -->
-<a id="research"></a>
-<h2>Research</h2>
-<p class="research-lead">The goal of my research is to understand what really goes on inside AI models, well enough to know when we can trust what we see from them. So far I have come at this from three sides.</p>
-<ol class="research-questions">
-  <li>
-    <span class="rq">What a model says about itself.</span>
-    When can we believe a model's description of its own state?
-    Our first answer is that a correct answer alone is not proof, and we <a href="https://arxiv.org/abs/2609.32449" rel="external noopener">proposed a test that helps tell the difference</a>.
-  </li>
-  <li>
-    <span class="rq">How a model behaves when it is tested.</span>
-    Can a model act one way when it is tested and another way in everyday use, and can we find that difference inside it?
-    In models fine-tuned to have this gap, <a href="https://arxiv.org/abs/2607.20436" rel="external noopener">changing one direction inside the model shrank it in most of the settings we tested</a>.
-  </li>
-  <li>
-    <span class="rq">What we can read out of a model.</span>
-    Does a model actually use the information it holds?
-    Looking closely at one model, we found that <a href="https://openreview.net/forum?id=da9ylT2doy" rel="external noopener">moral framing is stored before instruction tuning, but only used afterwards</a>.
-  </li>
-</ol>
-
-<h3>What interests me at the moment</h3>
-<p class="research-lead">
-  Next, I want to ask the same question about the tools we use to look inside.
-  When do interpretability methods show how a model really works, and when do they only find something that goes along with it?
-</p>
 
 <!-- =================================================================
      Selected Publications
