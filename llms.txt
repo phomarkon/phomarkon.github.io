@@ -1,6 +1,6 @@
 # Phongsakon Mark Konrad
 
-> Master's student in Machine Learning at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I have a broad interest in machine learning, and I want to understand the models we use today, mostly through interpretability.
+> Master's student in Machine Learning at the University of Tübingen and Master's Scholar of the Zuse School ELIZA. I want to understand the models we use today, mostly through interpretability.
 
 Also known as Mark Konrad, Phongsakon Konrad and Phongsakon M. Konrad. Thai name พงสกร, Thai nickname เฟิร์ส (First). Based in Tübingen, Germany. Contact via phongsakon at outlook dot dk.
 
