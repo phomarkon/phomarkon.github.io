@@ -169,7 +169,7 @@ h3 {
   margin-top: 14px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -204,6 +204,49 @@ h3 {
   overflow: visible;
 }
 
+/* ---------- Top navigation ----------
+   Right-aligned, on the same line as the theme toggle, with clear space below. */
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+  min-height: 34px;              /* same height as the theme toggle */
+  margin: -18px 48px 28px 0;     /* line up with the toggle; leave room for it on the right */
+}
+
+.topnav a {
+  color: #6b6b6b;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.topnav a:focus,
+.topnav a:hover {
+  color: #1772d0;
+}
+
+.topnav a[aria-current="page"] {
+  color: #141413;
+  border-bottom-color: currentColor;
+}
+
+.page-title {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin: 0 0 6px;
+}
+
+.more-link {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
 /* ---------- Publications (BOLD only, no italics) ---------- */
 .papertitle {
   font-weight: 700;
@@ -224,10 +267,11 @@ em.me {
   font-weight: 400;
 }
 
-/* ---------- Numbered publications list ---------- */
+/* ---------- Publications list (unnumbered) ---------- */
 .ol-pubs {
   margin: 8px 0 0 0;
-  padding-left: 22px;
+  padding-left: 0;
+  list-style: none;
 }
 
 .ol-pubs li {
@@ -362,6 +406,11 @@ body {
   body {
     margin: 16px auto;
   }
+  .topnav {
+    margin-top: -2px; /* body margin is 16px here, so the toggle centre is 2px lower */
+    margin-bottom: 20px;
+    gap: 18px;
+  }
   .hero {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -404,6 +453,10 @@ body {
   /* On narrow phones, icon labels are redundant (aria-label remains). */
   .contacts .label {
     display: none;
+  }
+  /* Keep the word on the second document icon so the two CVs stay distinguishable. */
+  .contacts .cv-europass .label {
+    display: inline;
   }
   h2 {
     font-size: 20px;
@@ -532,6 +585,20 @@ body {
 :root[data-theme="dark"] .contactemail a:focus,
 :root[data-theme="dark"] .contactemail a:hover {
   color: #6aa9f0;
+}
+
+:root[data-theme="dark"] .topnav a {
+  color: #b8b8b8;
+}
+
+:root[data-theme="dark"] .topnav a:hover,
+:root[data-theme="dark"] .topnav a:focus {
+  color: #6aa9f0;
+}
+
+:root[data-theme="dark"] .topnav a[aria-current="page"],
+:root[data-theme="dark"] .page-title {
+  color: #e8e8e8;
 }
 
 :root[data-theme="dark"] .born,

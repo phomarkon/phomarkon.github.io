@@ -8,7 +8,8 @@ The page layout adapts the pattern from Jon Barron's personal site ([jonbarron.i
 
 ```
 .
-├── index.html          # the entire page (bio, research, selected publications, news, all publications, talks, teaching, featured, service, awards, footer)
+├── publications/index.html  # full publication list
+├── index.html          # the front page (bio, research, selected publications, news, all publications, talks, teaching, featured, service, awards, footer)
 ├── stylesheet.css      # system sans for text, Newsreader serif for name and headings; table-based layout à la jonbarron
 ├── cv.pdf              # CV linked from the page (copy of cv/cv.pdf)
 ├── cv-europass.pdf     # Europass CV linked from the page (copy of cv/cv-europass.pdf)
