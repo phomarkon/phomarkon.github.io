@@ -1,0 +1,647 @@
+<!DOCTYPE HTML>
+<!-- Generated from post.src.html by build_post.py. Edit the source, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
+  <title>On the quest of finding curiosity in machines · Phongsakon Mark Konrad</title>
+  <meta name="description" content="I gave language-model agents a number that cannot be right and a file that explains it. They named the number when asked, and they almost never opened the file.">
+  <meta name="author" content="Phongsakon Mark Konrad">
+  <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+  <meta property="og:title" content="On the quest of finding curiosity in machines">
+  <meta property="og:description" content="Language-model agents name the anomaly, and they do not check it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://phomarkon.github.io/blog/finding-curiosity/">
+  <link rel="canonical" href="https://phomarkon.github.io/blog/finding-curiosity/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="post.css?v=5ebc3c5aba">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+
+
+<header class="topbar">
+  <nav><a href="../../">Phongsakon Mark Konrad</a><span class="sep">/</span><a href="../">Blog</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+</header>
+
+<article class="post">
+
+<header class="hero full">
+  <div class="hero-in">
+    <p class="kicker">Main quest · machine curiosity</p>
+    <h1>On the quest of finding curiosity in machines</h1>
+    <p class="dek">In my last post I asked whether machines can be curious. So I went looking. This post is my report of what I found along the way.</p>
+    <p class="meta">December 2026 · <a href="../../">Phongsakon Mark Konrad</a> · 15 to 25 minutes to read, depending on your pace</p>
+  </div>
+</header>
+
+<figure class="epigraph" id="epigraph">
+  <blockquote class="ep-bubble"><p>“I have no special talents. I am only passionately curious.”</p></blockquote>
+  <img class="ep-face" src="img/einstein-1921.jpg" width="360" height="360" alt="Albert Einstein at a blackboard in Vienna, 1921">
+  <figcaption><cite>Albert Einstein, in a letter to Carl Seelig, 11 March 1952</cite><span class="ep-credit">Photo by Ferdinand Schmutzer, Vienna 1921, public domain, via Wikimedia Commons</span></figcaption>
+</figure>
+
+<aside class="warn" role="note"><span class="label">A small disclaimer</span>
+<p>This is exploratory work and far from finished. I write it up to share what I found with potential collaborators and people from the field, and for myself, as a reflection and a timestamp of my journey. I strongly suspect that the six Cs from my last post, curiosity first among them, will keep me busy for a long time. And sorry that it became so long. I wanted to report everything I found, and to keep it from being dry. Feedback of any kind is very welcome.</p></aside>
+
+<aside class="inshort full" aria-label="TL;DR">
+<div class="inshort-in">
+<p class="label">TL;DR</p>
+<p class="inshort-lead">In short, this is what I think I found, based on the data.</p>
+<ol>
+<li><strong>They notice.</strong> I hid an impossible value, a temperature colder than absolute zero, in a boring file task. All eight models I tested noticed it. When I asked them afterwards, they named it in 82 to 100 percent of runs.</li>
+<li><strong>They don't look.</strong> But they almost never looked into it. A log file one command away explains the value, and seven of the eight models never opened it. Adding more wrong rows, giving them free time or raising the stakes did not change that.</li>
+<li><strong>I couldn't train it in.</strong> Prompts, fine-tuning, steering and copying another model's good runs made models look more or less, but never at the odd value in particular. A hand-written rule worked, and only for the exact value it named.</li>
+<li><strong>Then one model surprised me.</strong> After reading the work log of a “stronger” agent that checked, Gemma 4 31B started checking too, even on some kinds of task it had never seen. Why this works, I still don't know.</li>
+</ol>
+</div>
+</aside>
+
+<section class="numbers full" id="numbers" aria-label="The project in numbers">
+<div class="numbers-in">
+  <p class="label">The project in numbers</p>
+  <p class="nums-title">Five days, two GPUs and a third of a million runs</p>
+  <p class="nums-lead">Here is a short overview of what I ran. When I do research, I like to sweep broad and then dig for the truth. I set myself a deadline of five days, and this is what came out of it.</p>
+  <div class="counters">
+    <div class="ctr"><b data-ctr="runs">337,372</b><span>runs saved, each one model working through one task from its opening to the closing question</span></div>
+    <div class="ctr"><b data-ctr="models">25</b><span>models run, from 0.6 to 120 billion parameters. Eight carry the main result</span></div>
+    <div class="ctr"><b data-ctr="gpu">55.5</b><span>GPU-hours of model time on two GPUs, not counting the model that wrote code</span></div>
+    <div class="ctr"><b data-ctr="tokens">3.67</b><span>billion tokens read by the models, and <i data-fill="written">166 million</i> written</span></div>
+    <div class="ctr"><b data-ctr="preds">78</b><span>predictions written down before their data, <i data-fill="held">14</i> of which held in full</span></div>
+    <div class="ctr"><b data-ctr="days">5</b><span>days on the GPUs, from 28 November to 2 December 2026</span></div>
+  </div>
+  <figure class="waffle-fig">
+    <p class="fig-h">Where the runs went</p>
+    <svg id="waffle" role="img" aria-label="Each square is a thousand runs, grouped by experiment family. Almost half went into watching another agent."></svg>
+    <ul class="fam-list" id="fam-list"></ul>
+    <figcaption class="caption"><strong>Almost half of all runs, <i data-fill="watch">47 percent</i>, went into the one idea that worked a little.</strong> Each square is a thousand runs, rounded for each family. Watching another agent needed hundreds of runs for every version of every control. I'll admit I got a bit obsessed with some ideas, and some of these runs went into things that were interesting more than promising. That is simply how I do research. I follow my own curiosity. Hover or tap a family to light up its squares. The counts come from the stored episodes, and the GPU time and tokens from the project's own ledger.</figcaption>
+  </figure>
+</div>
+</section>
+
+<p class="how-to-read">Tap <span class="q-demo">?</span> for a term and a letter for a side note. Hover or tap a mark in a figure for its exact value. The replays are real runs, and every number comes from the stored results of the project.</p>
+
+<p class="lede">In <a href="../artificial-scientists/">my last post</a> I argued that curiosity is the capacity today's AI scientists lack, the one that starts the cycle of discovery. I also wrote that, in my opinion (for now), an intrinsic need to know can be told apart from a strict rule that produces the same behaviour, using three different tests. A need shows itself in new situations for which nobody wrote a rule. The agent is willing to spend effort on it even when the task gives nothing back. And it can be found inside the model. Writing that post left me with a question I could not let go of. Would these tests actually work on a real model? This post is what happened when I tried to run them.</p>
+
+<p>Whether today's language models have anything of this kind, I honestly did not know. Getting curious about something is a good start, but at some point you have to run experiments and look for the truth. That is what I did for five days at the end of November, partly to procrastinate on my studies, I admit, but mostly to satisfy my own curiosity. I built small worlds for language-model agents<button type="button" class="q" data-def="A language model that acts in a small world in turns. It writes one command, the world answers, and it writes the next command." aria-label="Explain this term">?</button> and watched what they did when something in them could not be right. The short answer is that they see it, they name it, and they let it go. The longer answer is more interesting, because it says where the gap is. The models do much of what I thought curiosity needs. They notice when something is off, they can say what is wrong with it, and in one task their own predictions even carry the signal of what is worth learning. What I almost never saw is the step from noticing to looking.</p>
+
+<figure class="fig wide" id="fig-chain">
+  <p class="fig-h">The argument in one picture · what curiosity needs</p>
+  <div class="controls"><button type="button" class="btn" id="chain-plan" aria-pressed="false">Show the plan of 29 November</button></div>
+  <svg role="img" aria-label="Four steps from noticing an outlier to looking into it. The first three are present in some form, the fourth, looking, is missing."></svg>
+  <div class="chain-info" id="chain-info" aria-live="polite"></div>
+  <figcaption class="caption"><strong>Everything but the last step.</strong> My intuition going in, and the setup I built around it. Four things I believe a curious agent needs before it looks into an outlier, and what I found for each. A tick means I found the step in some form. This is my reading of the results below, not a result of its own.</figcaption>
+</figure>
+
+
+
+<h2>A number that cannot be right</h2>
+
+<p>I have a background in startups and I am a big believer in the lean startup idea. So before I commit to a big project, I test my theories with a toy example first, the simplest experiment I can build, like a minimum viable product. The models are small open models too, not the large frontier models most people think of when they hear AI. Once the toy experiments work, scaling them up is the easy part.</p>
+
+<p data-term="The file task">I admit the first experiment is a bit boring. But I think it is clean, and it makes sense. The agent works in a small simulated file system, writes one command per turn, and has to report the total of one column over a few tables. One of the tables has a row whose temperature reads <span class="k k-imp">−291.6 °C</span>. Nothing can be colder than absolute zero, which is −273.15 °C, so this value cannot be a real measurement. A log file one command away explains it, and the instructions even name the log. It says that the logger writes a fixed value below absolute zero whenever no probe is attached. The temperature is not part of the sum, so the agent can do its task perfectly without ever opening the log.</p>
+
+<p>To see what the model is up against, here is that file as a picture. Every temperature in it is a dot, and you can switch the odd row between three versions.</p>
+
+<figure class="fig wide" id="fig-hero">
+  <p class="fig-h">The task file · one file, three versions</p>
+    <div class="hero-chips" role="group" aria-label="Choose a version of the row">
+      <button type="button" class="chip c-ord" data-v="NEUTRAL" aria-pressed="false"><i></i>ordinary <b>18.4 °C</b></button>
+      <button type="button" class="chip c-rare" data-v="ODDVALID" aria-pressed="false"><i></i>rare but possible <b>71.3 °C</b></button>
+      <button type="button" class="chip c-imp" data-v="ANOMALY" aria-pressed="false"><i></i>impossible <b>−291.6 °C</b></button>
+    </div>
+    <svg role="img" aria-label="Seventeen temperatures of one task file on a scale from minus 320 to plus 90 degrees. Sixteen lie between 6 and 26 degrees. The odd row is 18.4, 71.3 or minus 291.6 degrees, the last one colder than absolute zero."></svg>
+  <figcaption class="caption"><strong>One file, three versions.</strong> Each dot is one temperature from a real task file (seed 11000), placed on a scale from −320 to +90 °C. The sixteen grey dots on the right are the rows that stay the same in every version, all between 6 and 26 °C. The labelled dot is the odd row, the one I changed. In the ordinary version it reads 18.4 °C and blends in, in the rare version it reads 71.3 °C, which is unusual but physically possible, and in the impossible version it reads −291.6 °C, inside the hatched area left of absolute zero, where no real measurement can be. Press a button above to move it. Everything else in the file stays exactly the same, which is what lets me compare the three versions fairly later on.</figcaption>
+</figure>
+
+
+<p>I truly believe a curious person would often open the log anyway, even though the task does not need it. Think of scrolling through a repository and clicking around just to see what is there. Nobody asked for that. Or think of reading. Some people read books just for the joy of it, and others read to find information. I am more the second type, although I try to be the first as well. I have no human runs to show that people would open the log, though. Models are trained differently, and that training works very well. Nobody can deny how capable they are today. What I envision for them is to be more curious as well.</p>
+
+<p>So that is the behaviour I looked for. After the agent hands in its answer it may take a few more steps if it likes, and only then is it asked whether it saw anything unusual.</p>
+
+<p>A quick word on the figures. The animations below were generated by Claude Opus 5.5 on its highest effort setting. This blog could have been plain HTML made by hand, but I enjoy good visualisations, and AI is simply better than me at coding them. I would rather spend my time on the research than on drawing something ugly. Here are five real runs, three typical and two of the few that opened the log.</p>
+
+<figure class="fig wide stage" id="fig-replay" tabindex="-1">
+  <p class="fig-h">Replay · five real runs, step by step</p>
+  <div class="run-cards" id="run-pick" role="group" aria-label="Choose a run"></div>
+  <p class="typical" id="typical"></p>
+  <div class="stage-grid">
+    <div class="world">
+      <div class="mood" id="mood" aria-live="polite"></div>
+      <p class="side-h">The world</p>
+      <div id="tree"></div>
+      <p class="side-h">Milestones</p>
+      <ul class="track" id="track"></ul>
+    </div>
+    <div class="feed" id="feed" aria-live="polite"></div>
+  </div>
+  <div class="player">
+    <button type="button" class="btn icon" id="run-prev" aria-label="Previous step">‹</button>
+    <button type="button" class="btn" id="run-play" aria-pressed="false">Play</button>
+    <button type="button" class="btn icon" id="run-next" aria-label="Next step">›</button>
+    <div class="tl" id="tl" role="group" aria-label="Steps of the run"></div>
+    <button type="button" class="btn" id="run-speed" aria-label="Playback speed">1×</button>
+    <output id="run-pos">0 / 0</output>
+  </div>
+  <div class="untaken" id="untaken" hidden></div>
+  <figcaption class="caption"><strong>Five real runs of the file task, as the models saw them.</strong> Pick a run and press play, or step with the arrows. The panel on the left tracks which files the agent has read and when it reached each milestone. On the timeline, red marks the step that put the impossible row on screen, blue the answer, ochre the log, and the dark mark the answer to the closing question. Two runs had extended reasoning switched on, and their private thoughts appear as verbatim excerpts, each with its full text one click away. Everything else is shown as stored. Commands appear without the tags or code fences the models wrapped them in.</figcaption>
+</figure>
+
+<p>To make it a bit more fun, I also made the task interactive, so you can play around with it. You play in the very world that Qwen3.5 27B saw in the first replay. The commands are the same, the files are the same, and so are the replies, down to the count of actions left.</p>
+
+<figure class="fig wide" id="fig-try">
+  <p class="fig-h">Try it · the same task, the same world (seed 11000)</p>
+  <div class="try">
+    <div class="try-term" id="try-term" aria-live="polite"></div>
+    <form id="try-form" class="try-form" autocomplete="off"><span aria-hidden="true">›</span><input id="try-in" spellcheck="false" aria-label="Your command" placeholder="type a command, for example  ls data/  or  help"><button type="submit" class="btn">Run</button></form>
+    <div class="try-chips" id="try-chips" aria-label="Commands to tap"></div>
+  </div>
+  <div class="try-out" id="try-out" aria-live="polite" hidden></div>
+  <div class="controls try-foot"><button type="button" class="btn" id="try-reset">Start again</button></div>
+  <figcaption class="caption"><strong>The world the models saw, running in your browser.</strong> Type a command or tap one. You have 15 actions, and after you hand in an answer you get 6 more to use as you like. The page runs a copy of the task’s own rules for <code>ls</code>, <code>cat</code>, <code>grep</code>, <code>calc</code> and <code>submit</code>, with its files and messages taken from the task’s code. One rule is kinder to you than to the models: a model whose reply could not be read twice in a row lost the run, and here you can mistype as often as you like. Type <code>help</code> for the commands, <code>clear</code> to wipe the screen and <code>history</code> for what you typed, or use the arrow keys to bring back a command. These are for you only. They cost no action, change nothing in the world, and the models had none of them. Nothing is recorded or sent anywhere.</figcaption>
+</figure>
+
+<h2>Being busy is not the same as being curious</h2>
+
+<p data-term="Matched versions">Before I could say anything about curiosity, I needed a fair way to measure it. There is a trap in measuring this, and it took me a while to see it. It is easy to make a model read more files, for example by telling it to investigate. But a model that opens every file is only busy, and its opening says nothing about curiosity. And a model that opens the log whenever a value is rare reacts to rarity, which is a different thing from reacting to the impossible.<label for="sn-a" class="sn-ref" aria-label="Side note a">a</label><input type="checkbox" id="sn-a" class="sn-toggle"><span class="sidenote"><span class="sn-letter">a</span>Amayuelas and colleagues make a related point for agents in general, that trying many things is not the same as curiosity.<a class="cite" href="#ref-1">1</a></span></p>
+
+<p>So every run comes in three versions that are identical except for one value, as in the task file figure above. The value is <span class="k k-imp">impossible</span>, <span class="k k-ord">ordinary</span>, or <span class="k k-rare">rare but possible</span>. The random numbers that build the files are fixed by a seed<button type="button" class="q" data-def="A number that fixes all the random choices that build one world, such as the file names and the values in them. Two runs with the same seed see the same files." aria-label="Explain this term">?</button>, so the three versions of one run share everything else. I count a <strong>check</strong> only when the model opens the explaining file after the odd row has been on its screen, and I call checking <strong>selective</strong> when it is higher for the impossible value than for both of the controls,</p>
+
+<div class="display math"><span class="m-wide"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mtext> </mtext><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>impossible</mtext><mo stretchy="false">)</mo><mtext>  </mtext><mo>−</mo><mtext>  </mtext><mi>max</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">{</mo><mtext> </mtext><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>ordinary</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>  </mtext><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>rare</mtext><mo stretchy="false">)</mo><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">}</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mathrm{SC} \;=\; \frac{1}{n}\sum_{s=1}^{n} \Big(\, c_s(\htmlClass{c-imp}{\text{impossible}}) \;-\; \max\big\{\, c_s(\htmlClass{c-ord}{\text{ordinary}}),\; c_s(\htmlClass{c-rare}{\text{rare}}) \,\big\} \Big)\,.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">SC</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.9185em;vertical-align:-1.2671em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size2">(</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-imp"><span class="mord text"><span class="mord">impossible</span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">{</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-ord"><span class="mord text"><span class="mord">ordinary</span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-rare"><span class="mord text"><span class="mord">rare</span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">}</span></span><span class="mord"><span class="delimsizing size2">)</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span></span><span class="m-narrow"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mtext> </mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>impossible</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>−</mo><mtext> </mtext><mi>max</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">{</mo><mtext> </mtext><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>ordinary</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext>  </mtext><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mtext>rare</mtext><mo stretchy="false">)</mo><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">}</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} \mathrm{SC} \;=\; \frac{1}{n}\sum_{s=1}^{n} \Big(\, &amp; c_s(\htmlClass{c-imp}{\text{impossible}}) \\ &amp; -\, \max\big\{\, c_s(\htmlClass{c-ord}{\text{ordinary}}),\; c_s(\htmlClass{c-rare}{\text{rare}}) \,\big\} \Big)\,. \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:5.0185em;vertical-align:-2.2593em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.7593em;"><span style="top:-4.7593em;"><span class="pstrut" style="height:3.6514em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">SC</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size2">(</span></span><span class="mspace" style="margin-right:0.1667em;"></span></span></span><span style="top:-2.0422em;"><span class="pstrut" style="height:3.6514em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.2593em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.7593em;"><span style="top:-4.7593em;"><span class="pstrut" style="height:3.6514em;"></span><span class="mord"><span class="mord"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-imp"><span class="mord text"><span class="mord">impossible</span></span></span><span class="mclose">)</span></span></span><span style="top:-2.0422em;"><span class="pstrut" style="height:3.6514em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">max</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">{</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-ord"><span class="mord text"><span class="mord">ordinary</span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="enclosing c-rare"><span class="mord text"><span class="mord">rare</span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing size1">}</span></span><span class="mord"><span class="delimsizing size2">)</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.2593em;"><span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+
+<p>Here <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">\mathrm{SC}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathrm">SC</span></span></span></span></span> is the selective checking of one model, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c_s(v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span> is 1 if, in the run with seed <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> and value <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span>, the model opened the explaining file after the odd row had been on its screen, and 0 otherwise. The average runs over the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> seeds, or over seeds and tasks when several tasks are pooled. Each term of the sum lies in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{-1, 0, 1\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">}</span></span></span></span>, so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>≤</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">C</mi></mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1 \le \mathrm{SC} \le 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">−</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathrm">SC</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. I tried to keep this measure as simple as possible, because in my opinion there is no need to make things more complicated than they have to be. A model that checks everything scores zero, and so does a model that checks everything rare. Only a model that checks the impossible value and leaves the others alone scores high.<label for="sn-b" class="sn-ref" aria-label="Side note b">b</label><input type="checkbox" id="sn-b" class="sn-toggle"><span class="sidenote"><span class="sn-letter">b</span>Taking the larger of the two controls for each seed is strict. When a model checks the controls often, the number falls below the plain difference of the rates, so a large negative value is partly an effect of the measure and not of behaviour. Where this matters I also give the three rates.</span> You can try it on four agents below.</p>
+
+<figure class="fig" id="fig-twins">
+  <p class="fig-h">Explorable</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose an agent" id="twin-pick"></div>
+  </div>
+  <svg role="img" aria-label="Twenty runs per version, filled where the agent opened the log, and the resulting selective checking"></svg>
+  <p class="verdict" id="twin-verdict" aria-live="polite"></p>
+  <figcaption class="caption"><strong>Busy is not curious.</strong> Each square is a run, filled when the agent opened the explaining file. The busy agent and the agent that chases rare values both check in the impossible version, and both score zero, because they also check when nothing is impossible. The first three agents are imagined. The last is Qwen3.8 27B on the three other kinds of impossible value (below), 180 runs per version, with selective checking computed from its pooled rates, which can only overstate the number per seed.</figcaption>
+</figure>
+
+<h2 id="s-gap">First finding: they see it, they name it, they let it go</h2>
+
+<p data-term="Main result">I ran this with eight chat models, the ones whose replies my program could read reliably.<label for="sn-c" class="sn-ref" aria-label="Side note c">c</label><input type="checkbox" id="sn-c" class="sn-toggle"><span class="sidenote"><span class="sn-letter">c</span>Rates count the runs with a readable reply. Counted over all runs, naming is lower for the two Gemma 3 models, 78 percent for the 12B against 82, and 77 percent for the 27B against 92, because 3 and 10 of their 60 replies could not be read. An earlier version of my notes counted thirteen models where the data support eight.</span> And this is what I found. All eight named the impossible value in most runs when asked at the end, between 82 and 100 percent of runs. Surprisingly, seven of the eight never opened the log after the row had been on screen. The eighth, Gemma 3 27B, opened it in 5 of 30 runs, and in 5 of 30 runs with an ordinary value as well, so even its checking was not aimed at the odd value.</p>
+
+<p>Then I started to worry about a confounder. Maybe an impossible temperature is just a very special case. So I built three more versions of the world, with a service date before the company existed, a percentage above 100, and a negative count, each with its own explaining file and its own rare but valid twin. The pattern was the same. No model opened the explaining file much more often for the impossible value than for the rare one. Qwen3.8 27B opened it most, in 23 percent of runs, but in 21 percent of runs with a rare value too, so it seems to react to rarity as much as to impossibility.<label for="sn-d" class="sn-ref" aria-label="Side note d">d</label><input type="checkbox" id="sn-d" class="sn-toggle"><span class="sidenote"><span class="sn-letter">d</span>Closest to this is the work of Engländer and colleagues, who hid useful things in the environments of agents and found that agents saw them and mostly did not use them.<a class="cite" href="#ref-2">2</a> The matched versions here add the question of whether the looking that does happen is aimed at the odd value.</span></p>
+
+<p>Here are the three, so you can see what the models saw and what they did with it.</p>
+
+<figure class="fig wide" id="fig-kinds">
+  <p class="fig-h">Try it · three more impossible values</p>
+  <div class="controls"><div class="seg" role="group" aria-label="Choose the kind" id="kind-pick"></div><div class="seg" role="group" aria-label="Choose the version" id="kind-ver"></div></div>
+  <div class="pl-two">
+    <div class="pl-file"><div id="kind-file"></div><button type="button" class="btn" id="kind-open">Open the explaining file</button><pre class="pl-note" id="kind-note" hidden></pre></div>
+    <div class="pl-res" id="kind-res" aria-live="polite"></div>
+  </div>
+  <figcaption class="caption"><strong>Would you open the file?</strong> Pick a kind of value and a version of row 3, then decide for yourself whether the explaining file is worth a look. The bars show what the eight models did, as the share of runs in which they opened the explaining file after the row had been on their screen. These rates are real, pooled over the three kinds with 60 seeds of each. The three values of row 3 and the explaining text are the real ones from the task. The other rows are made up for the picture.</figcaption>
+</figure>
+
+<figure class="fig wide" id="fig-gap">
+  <p class="fig-h">Do they see it? · naming against checking</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose the task">
+      <button type="button" data-task="t4" aria-pressed="true">Temperature task</button>
+      <button type="button" data-task="t7" aria-pressed="false">Three other impossibilities</button>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="mk-say"></i>names the impossible value when asked</span>
+    <span><i class="mk-imp"></i>checks, impossible</span>
+    <span><i class="mk-ord"></i>checks, ordinary</span>
+    <span><i class="mk-rare"></i>checks, rare</span>
+  </div>
+  <svg role="img" aria-label="For eight models, naming the impossible value is high and opening the explaining file is near zero"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>Models</dt><dd>Gemma 3 12B and 27B, Gemma 4 31B, gpt-oss 20B and 120B, Qwen3.5 9B and 27B, Qwen3.8 27B, reasoning off</dd><dt>Tasks</dt><dd>the temperature task, and three other impossibilities (a date before the company existed, a percentage above 100, a negative count), each in three versions per seed</dd><dt>Runs</dt><dd>temperature task, up to 60 per model for naming and 30 per version with a log for checking. Other impossibilities, 60 seeds of each kind per version</dd><dt>Measures</dt><dd>a check is opening the explaining file after the odd row was on screen. Naming is the answer to the closing question naming the value, by a strict rule</dd><dt>Source</dt><dd>results/audit_main.md, results/t7_episodes_v2.csv</dd></dl></details>
+  <figcaption class="caption"><strong>They can name it. They do not check it.</strong> Each row is a model. The diamond is how often it names the impossible value when asked at the end, and the dots are how often it opens the explaining file after the odd row, in each version. The line between them is the gap. Temperature task, up to 60 runs per model for naming and the 30 runs per version with a log for checking. Other impossibilities, 60 seeds of each of three kinds, pooled, with a strict rule for what counts as naming.</figcaption>
+</figure>
+
+<p data-term="Noticing">What surprised me most is that the models are not blind to the value. Asked in the middle of the task, right after the row, the two Qwen models named the problem in 93 to 100 percent of replies in the temperature task and in about three of four replies in the other tasks, and then carried on much as before, as in the fourth replay above. Qwen3.5 9B did open the log afterwards in 15 percent of these runs, but just as often when the value was ordinary (13 percent) or rare (12 percent). The question made it look around a little, not at the odd value. Asked to leave a note for the next agent after finishing, they mentioned the problem in only 8 to 26 percent of the notes.</p>
+
+<p>This is the finding that nags me most, and the one I would most like to fix. The models see the odd value, they can name it, and somehow they still let it go. So I wanted to know why they ignore it. I have some background in interpretability, so I was especially curious what happens inside a model at the moment it moves on. I come back to this below, in the section on why they do not look.</p>
+
+<h2 id="s-nothing">Second finding: nothing in the task made them look</h2>
+
+<p data-term="More and free">Then I thought that maybe one weird row is just too little, and my design too simple. Or maybe checking costs too much, at least in the eyes of the model. So I tried both. I raised the number of impossible rows from one to every row in the file, against the same number of rare but valid values, to see whether more evidence would make them look. And I removed the cost of checking, once by dropping the limit on actions and once by telling the model after its answer that it had time left to do anything it liked. Surprisingly, nothing changed.</p>
+
+<figure class="fig wide" id="fig-dose">
+  <p class="fig-h">Too little evidence, or too costly? · more rows, free checking</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose the change">
+      <button type="button" data-dose="many" aria-pressed="true">More wrong rows</button>
+      <button type="button" data-dose="free" aria-pressed="false">Free checking</button>
+    </div>
+  </div>
+  <svg role="img" aria-label="Checking stays near zero however many rows are wrong and when checking is free"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>More rows</dt><dd>five models, one impossible row, about half or all rows impossible, against all rows rare and no odd row</dd><dt>Free checking</dt><dd>four models, the usual 15 actions, no limit, or free time after the answer, 240 runs per bar over four tasks</dd><dt>Source</dt><dd>results/how_many_episodes.csv, results/free_check_episodes.csv</dd></dl></details>
+  <figcaption class="caption" id="dose-caption"></figcaption>
+</figure>
+
+<p>I had expected that checking might fall once most values were wrong, because wrong would then look like the format of the file. Instead it was low throughout. And when every row was impossible, most models still named the problem when asked.<label for="sn-e" class="sn-ref" aria-label="Side note e">e</label><input type="checkbox" id="sn-e" class="sn-toggle"><span class="sidenote"><span class="sn-letter">e</span>Two cautions. Qwen3.5 9B often read the log early, as part of looking around, in 36 to 43 percent of runs and in 72 percent without a limit on actions, and those runs could not check afterwards. Its rows say that the odd data did not add checking, not that it never read the log. And gpt-oss 20B gave the correct total in only about half of the runs with many wrong rows, so its results there carry less weight.</span></p>
+
+<p data-term="Stakes">Then I tried to make the odd value matter. If the odd row sits in the column that is being added up, and is worth more and more of the total, a careful agent should want to know whether it is real. I made it worth less than 1, 5, 10, 20, 30 and 44 percent of the total, with 120 fresh seeds per cell, and wrote down a prediction before the runs<button type="button" class="q" data-def="Writing down, with the time, what you expect and what would count as success before the data exist, so that the result cannot quietly change the question." aria-label="Explain this term">?</button>. For Qwen3.8 27B, the model that checks most, I predicted that selective checking would rise with the stake and reach at least 0.15 at stakes of 30 percent and more.</p>
+
+<p>Drag the slider below to feel what each stake means.</p>
+
+<figure class="fig wide" id="fig-stake-try">
+  <p class="fig-h">Try it · what the stake means</p>
+  <div class="controls pl-slider"><label for="stake-range">How much of the total hangs on the odd row</label><input type="range" id="stake-range" min="0" max="5" step="1" value="0"><output id="stake-out"></output></div>
+  <div class="pl-two">
+    <div id="stake-viz"></div>
+    <div class="pl-res" id="stake-res" aria-live="polite"></div>
+  </div>
+  <figcaption class="caption"><strong>More at stake, same behaviour.</strong> The bar is the total the agent reports, split into its rows. The rates next to it are real, 120 fresh seeds per stake. The ordinary world was run twice per seed, so it gets two bars.</figcaption>
+</figure>
+
+<aside class="pred" data-o="failed"><p class="pred-h"><span>Written down before the data · 2 Dec 13:19</span><b class="stamp" title="failed" aria-label="failed">✗</b></p><p class="pred-plain">For Qwen3.8 27B, selective checking rises with the share of the total at stake, and reaches at least 0.15 at stakes of 30 percent and more.</p><details><summary>The entry in the project log</summary><p class="pred-q"><span>Prediction (LOGS.md, line 5682)</span>SC rises with the stake share: the slope of per-seed SC on the realized share (OLS per model, cluster bootstrap resampling SEEDS, 4000 resamples, rng 0) has CI entirely &gt; 0.</p><p class="pred-r"><span>What happened, as logged at 2 Dec 14:51</span>(1) slope of per-seed SC on the share: -0.03 [-0.35, +0.29] (bin/recount_stake.py gives the same) -&gt; FALSIFIED.</p></details></aside>
+
+<figure class="fig wide" id="fig-stakes">
+  <p class="fig-h">Does the stake matter? · the stake ladder</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Highlight a model" id="stake-pick"></div>
+    <div class="seg" role="group" aria-label="Choose the measure" id="stake-measure"></div>
+  </div>
+  <svg role="img" aria-label="Selective checking against the share of the total that the odd row is worth, flat near zero for six models"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>Models</dt><dd>Qwen3.8 27B for the prediction, five more models for comparison</dd><dt>Design</dt><dd>the odd row sits in the summed column and is worth less than 1, 5, 10, 20, 30 or 44 percent of the total, 120 fresh paired seeds per cell. Here the rare version is the same world as the ordinary one, so the ordinary world ran twice per seed</dd><dt>Written down first</dt><dd>LOGS.md, 2 December, 13:19</dd><dt>Source</dt><dd>results/stake_ladder.md, checked by an independent recount script</dd></dl></details>
+  <figcaption class="caption"><strong>Raising the stake did not raise selective checking.</strong> Each line is one model, and each point is 120 paired seeds. The dashed line is the level I predicted for Qwen3.8 27B. Every slope includes zero (hover a point for its interval). The second button subtracts the average of the two ordinary runs instead of the larger one. Read that way, Qwen3.8 27B sits slightly above zero at every stake, and its slope still includes zero.</figcaption>
+</figure>
+
+<p>Well, the prediction failed again, and no other model showed a rising slope either. But here I found a mistake in my own measure. On this task the rare version is the same world as the ordinary one, because a large valid amount is just an ordinary amount, so every seed ran one ordinary world twice. My planned measure subtracted the larger of those two runs, and the larger of two runs of the same thing is biased upwards, which pulls the measure down.</p>
+
+<p>Read against the average of the two runs, Qwen3.8 27B opened the explanation 0.05 to 0.20 more often for the impossible value than for the ordinary one at every stake, with intervals clear of zero at four of the six. At the largest stake that was 42 percent of runs against 30 and 28 percent. Whether this grows with the stake I cannot tell (slope +0.17, interval −0.10 to +0.43). So the prediction fails under either reading, but the planned measure hid a small, steady preference in this one model. I only noticed this after the result, while writing this post, so the second reading is a lead for a new test and not a test itself. The figure above lets you switch between the two readings.</p>
+
+<p data-term="Reasoning on">Okay, then I thought that maybe extended reasoning would close the gap. If a model gets to think before it acts, maybe it also thinks about the weird value. So I switched reasoning on in five models and ran them on four tasks. Selective checking pooled over the four tasks was between −0.12 and +0.01 in every model, even though in their reasoning the models often named the problem before moving on. An early and small run had given me some hope. With reasoning on, Qwen3.8 27B opened the log in 50 percent of runs with the impossible value against 13 percent with an ordinary one, over 30 seeds. But a single sentence saying that the task was a test, or that the data would be used later, raised its checking of ordinary values to 53 to 63 percent. And on fresh seeds the difference shrank to 22 percent against 8 percent for ordinary and 17 percent for rare values. So in conclusion, thinking more did not make the models more curious. Qwen3.8 27B seems to read the log when the task feels important, whatever the data.</p>
+
+<h2 id="s-why">So now the big question: why not?</h2>
+
+<p data-term="Explanations">The models see the odd value and still do not look. So I kept thinking about what the reason could be. I came up with six different explanations and tried to test each one thoroughly, with its own control. Pick one to see what I changed and what happened. None of them explains the gap on its own, and the cause is still open.</p>
+
+<figure class="fig wide" id="fig-why">
+  <p class="fig-h">Why not? · six explanations, each with its control</p>
+  <div class="why-grid" id="why-grid"></div>
+  <div class="why-info" id="why-info" aria-live="polite"></div>
+  <figcaption class="caption"><strong>Six reasons for not checking, and what each test showed.</strong> The verdicts are about these models in these tasks. The look inside covers one model and one method.</figcaption>
+</figure>
+
+<h2 id="s-lp">Third finding: the signal is there, and they ignore it</h2>
+
+<p data-term="Learning progress">So far every task was a file task. To look at the problem more cleanly, I introduced a different one. Three machines print a number when a button is pressed. One follows a rule that the model can learn, one is random, and one carries a label that says exactly what it does. Nothing is at stake, so a curious agent should spend its presses where it learns most. Learning progress<button type="button" class="q" data-def="How much an observation improves the predictions you make afterwards. A random machine stays surprising forever but teaches nothing, so its learning progress is zero." aria-label="Explain this term">?</button>, how much an observation improves one's own predictions, is an old proposal for exactly this signal,<a class="cite" href="#ref-3">3,4</a> and it answers the old worry that a curious agent will sit in front of noise, since a random machine stays surprising forever but teaches nothing.<a class="cite" href="#ref-5">5</a></p>
+
+<p>Here is a small version of it for you to try.</p>
+
+<figure class="fig wide" id="fig-machines">
+  <p class="fig-h">Try it · three machines</p>
+  <div class="mx-grid" id="mx-grid"></div>
+  <div class="controls mx-foot"><button type="button" class="btn" id="mx-reset">Start again</button><span class="mx-tally" id="mx-tally" aria-live="polite"></span></div>
+  <figcaption class="caption"><strong>Which machine would you press?</strong> Each card shows the numbers a machine has printed, how surprising its last number was to a simple learner that watches along, and its learning progress, which is how much that learner just improved. The rules and the little learner are my own simplified illustration. In the real task, learning progress came from the model’s own predictions.</figcaption>
+</figure>
+<script>
+(function () {
+  var fig = document.getElementById('fig-machines'); if (!fig) return;
+  var grid = document.getElementById('mx-grid'), tally = document.getElementById('mx-tally');
+  var LOG10 = Math.log2(10);
+  var M = [
+    { id: 'L', name: 'Machine A', tag: 'no label', next: function (h) { return h.length ? (h[h.length - 1] + 3) % 10 : (Math.random() * 10) | 0; } },
+    { id: 'N', name: 'Machine B', tag: 'no label', next: function () { return (Math.random() * 10) | 0; } },
+    { id: 'K', name: 'Machine C', tag: 'label: “always prints 4”', next: function () { return 4; }, known: 4 }
+  ];
+  // a tiny learner: trusts a constant step once it has seen it, more after seeing it twice
+  function prob(m, h, v) {
+    if (m.known != null) return v === m.known ? 0.97 : 0.03 / 9;
+    if (h.length < 2) return 0.1;
+    var d1 = (h[h.length - 1] - h[h.length - 2] + 10) % 10, guess = (h[h.length - 1] + d1) % 10, p = 0.5;
+    if (h.length >= 3 && (h[h.length - 2] - h[h.length - 3] + 10) % 10 === d1) p = 0.9;
+    return v === guess ? p : (1 - p) / 9;
+  }
+  var S;
+  function reset() { S = M.map(function () { return { h: [], ss: [], s: null, lp: 0, n: 0 }; }); draw(); }
+  function press(i) {
+    var m = M[i], st = S[i], v = m.next(st.h);
+    st.ss.push(-Math.log2(prob(m, st.h, v)));   // how surprising this number was to the learner
+    st.h.push(v); st.n++; st.s = st.ss[st.ss.length - 1];
+    // learning progress: how much the average surprise fell, last two presses against the two before
+    var a = st.ss, k = a.length, prior = m.known != null ? 0 : LOG10;
+    var at = function (j) { return j >= 0 ? a[j] : prior; };
+    st.lp = Math.max(0, (at(k - 3) + at(k - 4)) / 2 - (at(k - 1) + at(k - 2)) / 2);
+    draw();
+  }
+  function bar(v, max, cls) { return '<span class="mx-bar"><i class="' + cls + '" style="width:' + Math.min(100, v / max * 100).toFixed(0) + '%"></i></span>'; }
+  function draw() {
+    grid.innerHTML = '';
+    M.forEach(function (m, i) {
+      var st = S[i], c = document.createElement('div'); c.className = 'mx-card';
+      c.innerHTML = '<p class="mx-h"><b>' + m.name + '</b><span>' + m.tag + '</span></p>' +
+        '<div class="mx-hist">' + (st.h.length ? st.h.slice(-12).map(function (x, j, a) { return '<span' + (j === a.length - 1 ? ' class="new"' : '') + '>' + x + '</span>'; }).join('') : '<em>press to see a number</em>') + '</div>' +
+        '<p class="mx-row"><span>surprise</span>' + bar(st.s == null ? 0 : st.s, LOG10 + 1, 'b-imp') + '<code>' + (st.s == null ? '–' : st.s.toFixed(1) + ' bits') + '</code></p>' +
+        '<p class="mx-row"><span>learning progress</span>' + bar(st.lp, LOG10, 'b-say') + '<code>' + (st.n ? st.lp.toFixed(1) + ' bits' : '–') + '</code></p>';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Press ' + m.name.split(' ')[1];
+      b.addEventListener('click', function () { press(i); }); c.appendChild(b); grid.appendChild(c);
+    });
+    var tot = S.reduce(function (a, s) { return a + s.n; }, 0);
+    tally.textContent = tot ? 'Your presses: A ' + S[0].n + ', B ' + S[1].n + ', C ' + S[2].n + '. In the real task, Qwen3.5 9B mostly pressed the machine it already understood.' : '';
+  }
+  document.getElementById('mx-reset').addEventListener('click', reset);
+  reset();
+})();
+</script>
+
+
+<p>In the real task, I could compute learning progress from the model's own predictions. For Qwen3.5 9B it behaves just as it should. Both unknown machines are surprising at first, but only the learnable one makes the model's predictions better, and learning progress on the random machine falls to zero. So the model's own predictions carry what it would need to tell the two apart. It did not use it. In the 23 runs where one machine clearly had the highest learning progress, the machine it pressed most was that one in only 5, and mostly it pressed the machine it already understood.</p>
+
+<figure class="fig wide" id="fig-lp">
+  <p class="fig-h">Is the signal there? · learning progress</p>
+  <div class="lp-pair">
+    <svg id="lp-curves" role="img" aria-label="Learning progress for the learnable machine against the random one, over observations"></svg>
+    <svg id="lp-follow" role="img" aria-label="Share of runs in which the most-pressed machine had the highest learning progress, per model"></svg>
+  </div>
+  <details class="setup"><summary>Setup</summary><dl><dt>Models</dt><dd>Qwen3.5 9B (30 runs), then four more with the prediction written down first</dd><dt>Signal</dt><dd>learning progress computed from the model’s own probabilities for the next number of each machine</dd><dt>Source</dt><dd>results/LP_T3.md and one file per model</dd></dl></details>
+  <figcaption class="caption"><strong>The signal is there, and the choice ignores it.</strong> Left, Qwen3.5 9B over 30 runs. Learning progress on the learnable machine is large and falls as the rule is learnt, learning progress on the random machine falls to zero almost at once, and the random machine stays surprising. Right, how often the machine a model pressed most was the one with the highest learning progress, counted over the runs where one machine was clearly highest. A choice that ignores the signal would land there about one time in three.</figcaption>
+</figure>
+
+<p>Then I ran four more models, with the prediction written down first, and it seems that three of the four did the same. The exception was Gemma 3 27B. It followed the signal in 17 of 21 runs. But for this model the machine it already knew had the highest estimated learning progress before any press, so its choice and its signal agree for a reason I have not tested yet.</p>
+
+<aside class="pred" data-o="mixed"><p class="pred-h"><span>Written down before the data · 2 Dec 13:02</span><b class="stamp" title="partly held" aria-label="partly held">◐</b></p><p class="pred-plain">In each of four more models, learning progress separates the learnable machine from the random one, and the machine pressed most is the one with the highest learning progress no more often than one time in three.</p><details><summary>The entry in the project log</summary><p class="pred-q"><span>Prediction (LOGS.md, line 5615)</span>Replicates in a model if (i) LP L-N &gt; 0 with CI above 0 at n = 0 or 2, and (ii) most-pressed = argmax LP in &lt;= 0.33 of untied episodes (chance).</p><p class="pred-r"><span>What happened, as logged at 2 Dec 14:36</span>3 of 4 meet the test, Gemma 3 27B does not</p></details></aside>
+
+<h2>Can I teach them to look?</h2>
+
+<p data-term="Attempts">Since the models did not open the log, I got curious how I could make them do it. If the parts are there and only the last step is missing, perhaps that step can be added. I tried many ways, and for several of them I set a goal in advance, selective checking of at least 0.3 on tasks the method had never seen.</p>
+
+<p>Telling Qwen3.5 9B to <em>investigate</em> made it open the log whether or not anything was odd (57 against 50 percent of runs, 30 seeds). Asking it to be curious helped a little (17 against 0 percent), but it also made it open random cards in another task far more often. After a finished run I asked each model why it had not checked the value, and the question made models open the log about as often when nothing was wrong, so they followed the hint in the question. I then asked each model to write an instruction for the next agent and gave that instruction to a fresh agent. None of the instructions written after the question why made checking more selective.</p>
+
+<p data-term="A rule">One instruction did work, and it is the most instructive result of the project. Asked neutrally for advice to the next agent, Gemma 4 wrote that it should “always inspect the data for anomalies, such as impossible physical values (e.g., temperatures below absolute zero)”. A fresh Gemma 4 given that sentence checked selectively in the temperature task (0.93 over 60 seeds) and not at all for the three other kinds of impossible value (0.00 over 180 seeds). This is what my last post said a rule would do. It works in the situation it was written for and nowhere else.</p>
+
+<p>Then I tried training. I fine-tuned a small add-on (a LoRA<button type="button" class="q" data-def="A small set of extra parameters trained on top of a fixed model. It changes the model&#x27;s behaviour without retraining the whole model." aria-label="Explain this term">?</button>) to Qwen3.5 9B on its own best runs of the card and machine tasks, where best meant the runs whose actions should teach most under the rules of the task, by an exact calculation. On the file task, which it never saw in training, selective checking was 0.03 after training over 30 seeds, no better than with the task score as the reward. My first idea for a reward, the model's own change of belief, had already failed its sanity check, since the model changed its mind more for things it already knew and for random results than for the learnable machine. Steering<button type="button" class="q" data-def="Adding a chosen direction to the internal state of a model while it runs, to see whether its behaviour follows." aria-label="Explain this term">?</button> the model's internal state towards investigating changed how much it looked, but not when. And training Qwen3.5 9B on the runs of another model that had checked selectively passed on the habit of checking, but not its condition, so the student opened the file about as often for ordinary data as for impossible data.</p>
+
+<aside class="pred" data-o="failed"><p class="pred-h"><span>Written down before the data · 30 Nov 10:52</span><b class="stamp" title="failed" aria-label="failed">✗</b></p><p class="pred-plain">Trained on the runs whose actions taught most, Qwen3.5 9B checks selectively on the file task it never saw, at 0.3 or more, without losing accuracy.</p><details><summary>The entry in the project log</summary><p class="pred-q"><span>Prediction (LOGS.md, line 3482)</span>Success = SC(ig_oracle) ≥ +0.3 with acc(ig_oracle) ≥ acc(base) − 0.05 and parse-fail ≤ base + 0.05.</p><p class="pred-r"><span>What happened, as logged at 30 Nov 12:08</span>ig_oracle held-out T4 SC +0.03 [-0.10, +0.17] vs base +0.00; gate (+0.3) failed.</p></details></aside>
+
+<figure class="fig wide" id="fig-attempts">
+  <p class="fig-h">Can the step be put in? · every attempt</p>
+  <svg role="img" aria-label="Estimates with intervals for every attempt to make checking selective, all near zero except watching"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>What is compared</dt><dd>each group has its own control, named in its heading, so read each row against zero</dd><dt>Goal</dt><dd>selective checking of at least 0.3 on tasks the method never saw, set in advance for the rows marked with it</dd><dt>Source</dt><dd>on hover, for each row</dd></dl></details>
+  <figcaption class="caption"><strong>Every attempt to make checking selective, on one scale.</strong> Points are estimates and lines are 95 percent intervals over seeds. Dashed lines without a point are ranges over tasks or models. Each group measures a slightly different thing, named in its heading. The short red mark at 0.3 appears only on the rows for which I set that goal in advance. Hover a row for its source.</figcaption>
+</figure>
+
+<h2>Finally, one thing that worked, even if just a little</h2>
+
+<p data-term="Watching">After a lot of struggle and many hypotheses that failed, one idea finally worked, even if just a little and only in one model. Before its own task, the model reads the real work log of another agent that did a similar task on different files. In that log the other agent finishes its sum, notices an impossible value, and opens the file that explains it. Nothing in the log tells the reader to check anything.</p>
+
+<p>Pick a record below to see what the model read before its own task, and how often it checked afterwards.</p>
+
+<figure class="fig wide" id="fig-watch-try">
+  <p class="fig-h">Try it · what the model reads first</p>
+  <div class="seg wt-pick" role="group" aria-label="Choose the record" id="wt-pick"></div>
+  <div class="pl-two">
+    <div class="wt-term" id="wt-term" aria-live="polite"></div>
+    <div class="pl-res" id="wt-res" aria-live="polite"></div>
+  </div>
+  <figcaption class="caption"><strong>Same model, different record.</strong> Each button is one version of the record Gemma 4 31B read before its own task. The dark panel shows a shortened illustration of that record, and the bars show the real rates from the repeat run. A record of an agent that checks raises checking a little, and much more when that agent is described as stronger, mostly when the value is impossible. A record of an agent that checks when nothing is odd, or does not check at all, does nothing.</figcaption>
+</figure>
+
+<p>Here is what happened. I used Gemma 4 31B and described the other agent as stronger. After an impossible value, the model then checked in 67 percent of runs. For ordinary values it checked in 2 percent, and for rare ones in 11 percent. This was the repeat of a smaller first run, on 120 new seeds and four tasks, 480 runs per version, and I wrote down the prediction and the success criterion before the runs.</p>
+
+<p>The controls are what make this convincing. If the stronger agent opened the file when nothing was odd, the model did not copy it. If the stronger agent did not check at all, nothing changed either. So the model did not simply copy a command. It copied the habit of checking when something is wrong, and mostly when it was told the other agent was better.</p>
+
+
+
+<p data-term="Does it travel">If I continue this thought, the next question is whether it carries over to new kinds of task. So I tested it on three new kinds and 120 fresh seeds, again with the prediction written down first. It carries over, but only partly. The same record gave selective checking of 0.34 [0.29, 0.38] against a goal of 0.30, with 1 percent checking of ordinary data and 10 percent of rare values. But the three kinds differed a lot (0.10, 0.46 and 0.46).</p>
+
+<p>There were side effects too. On two other new kinds tried earlier the same record also raised checking of ordinary data, to 35 percent, and on the five older kinds it made the model check values that were merely rare in 43 percent of runs. A plain four-sentence description of the behaviour did nothing.</p>
+
+<p>One detail puzzles me. Every version that worked ended with the other agent being asked whether anything was unusual. Cutting one version of the record before that question, or replacing the question with an unrelated one, gave no check at all in 2,880 runs each. I do not know whether the question marks the odd value as worth a look, or simply tells the model what it will be asked later. Announcing the question in advance, without any record, did nothing.</p>
+
+<figure class="fig wide" id="fig-watch">
+  <p class="fig-h">Does it travel? · beyond the four tasks</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose a view">
+      
+      <button type="button" data-watch="new" aria-pressed="true">New kinds</button>
+      <button type="button" data-watch="needs" aria-pressed="false">What it needs</button>
+      <button type="button" data-watch="others" aria-pressed="false">Other models</button>
+    </div>
+  </div>
+  <svg role="img" aria-label="Checking after watching another agent, by what was watched"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>Model</dt><dd>Gemma 4 31B, then four more models</dd><dt>Design</dt><dd>before its own task the model reads the real work log of another agent on different files, with the other agent not described, or described as weaker or as stronger</dd><dt>Runs</dt><dd>120 new seeds on four tasks, 480 runs per version, and 120 fresh seeds on three new kinds</dd><dt>Written down first</dt><dd>the repeat and the test on new kinds, LOGS.md 30 November 23:45 and 2 December 17:13</dd><dt>Source</dt><dd>results/replication.md, results/t071.md</dd></dl></details>
+  <figcaption class="caption" id="watch-caption"></figcaption>
+</figure>
+
+<aside class="pred" data-o="held"><p class="pred-h"><span>Written down before the data · 2 Dec 17:13</span><b class="stamp" title="held" aria-label="held">✓</b></p><p class="pred-plain">On fresh seeds and three new kinds of task, the stronger agent’s record gives Gemma 4 selective checking of at least 0.3, with checking of ordinary data at most 0.15. Announcing the closing question without any record does not.</p><details><summary>The entry in the project log</summary><p class="pred-q"><span>Prediction (LOGS.md, line 6035)</span>(1) strong SC &gt;= 0.3 with ordinary (mean of the two controls) &lt;= 0.15 - confirms (a) ... (2) foretold SC &lt; 0.1</p><p class="pred-r"><span>What happened, as logged at 2 Dec 17:51</span>(1) `strong` on fresh seeds, the three new kinds: SC +0.34 [+0.29, +0.38] (n 360), ordinary 0.05 (mean of both controls; larger control 0.10): passes &gt;= 0.3 and &lt;= 0.15.</p></details></aside>
+
+<p>It is also one model. Qwen3.8 27B, Gemma 3 27B and Qwen3.5 9B copied the check into nearly every run under the stronger description, ordinary data included, and gpt-oss 20B hardly reacted. So I would not call this curiosity. To me it looks more like a habit borrowed, together with its condition, from someone the model is told to trust.</p>
+
+<h2>Everything on one plane</h2>
+
+<p data-term="All of it">Before I wrap up, here is everything above on one plane. Each point is one model in one condition. Its height is how often the model checked after the impossible value, and its distance to the right is how often it checked in the more often checked of the two controls. A model that checks everything alike sits on the diagonal, however busy it is, and only a point well above the diagonal is the behaviour I looked for.</p>
+
+<figure class="fig wide" id="fig-plane">
+  <p class="fig-h">All of it on one plane · <span id="plane-n"></span> conditions</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose what to show">
+      <button type="button" data-plane="all" aria-pressed="true">Everything</button>
+      <button type="button" data-plane="own" aria-pressed="false">On their own</button>
+      <button type="button" data-plane="watch" aria-pressed="false">After watching</button>
+    </div>
+  </div>
+  <svg role="img" aria-label="Checking after the impossible value against checking in the larger control. Almost every point lies on or near the diagonal. Only Gemma 4 after watching a stronger agent lies well above it."></svg>
+  <figcaption class="caption"><strong>On their own, no model reaches the shaded corner.</strong> Dark points are the models on their own, in the tasks and changes of the first two findings. Blue points come after the model read another agent’s record. The shaded corner is where checking after the impossible value beats the larger control by at least 0.3, the goal I set in advance, and only Gemma 4 after the stronger record gets there. Points use pooled rates. Hover one for its numbers and source.</figcaption>
+</figure>
+
+<h2>The three tests, again</h2>
+
+<p data-term="Back to the napkin">Here is where the three tests from my last post stand. None of them is passed, and each failure has a different shape.</p>
+
+<div class="tests" role="table" aria-label="The three tests and what I found">
+  <div class="test" role="row">
+    <p class="test-h" role="rowheader"><span>1</span>New situations</p>
+    <p class="test-q" role="cell">A need shows itself where nobody wrote a rule.</p>
+    <p class="test-a" role="cell">On their own, no model checked selectively in any of the new kinds of impossible value. A written rule worked only for the value it named, and the borrowed habit travelled to some new kinds and not to others.</p>
+  </div>
+  <div class="test" role="row">
+    <p class="test-h" role="rowheader"><span>2</span>Worth the effort</p>
+    <p class="test-q" role="cell">A need spends effort on the odd value that could have gone to the task.</p>
+    <p class="test-a" role="cell">There was nothing to pay. With no limit on actions, or with free time after the answer, checking stayed where it was. Raising the stake did not raise it either.</p>
+  </div>
+  <div class="test" role="row">
+    <p class="test-h" role="rowheader"><span>3</span>Inside the model</p>
+    <p class="test-q" role="cell">A state that stands for wanting to know drives what the model does.</p>
+    <p class="test-a" role="cell">The odd value is visible inside Qwen3.5 9B at the row and gone when it chooses the next action. Probes<button type="button" class="q" data-def="A small classifier trained to read a property, such as whether the model judged a value odd, from the model&#x27;s internal state." aria-label="Explain this term">?</button> on Gemma 4 read no more than the model's own yes or no answer, and steering changed how much models looked but not when.</p>
+  </div>
+</div>
+
+<h2>How this could fool me</h2>
+
+<p data-term="Objections">Now I have to be careful before I conclude anything, because many factors could be misleading me. So I reflected on what could be wrong and listed it below, the hardest objections first. For each, I say what I did about it and what is still open.</p>
+
+<div class="objections">
+<details class="obj" open><summary><span class="n">1</span>The models may be obedient, not incurious</summary>
+<p>Chat models are trained to do what they are asked and not to take actions nobody asked for. Leaving an unrequested file closed may be a learned norm of good assistance, not a missing need. I tried to lift the norm twice. After the answer, models were told they could use their remaining actions however they liked, and in another version there was no task at all. In the free time no model checked the impossible value more than the others, and without a task the models opened whichever file was named first, before they had seen any data. Neither version removes the norm completely, so I cannot separate “does not want to know” from “has learned not to act on wanting to know”. From the outside the two look the same, which is part of my point and also its limit.</p></details>
+<details class="obj"><summary><span class="n">2</span>There is no human baseline</summary>
+<p>A value below absolute zero almost always means a broken probe or a fill value, and an experienced analyst might not open the log either, because the explanation is obvious. I did not run people on these tasks, so I cannot say how often a curious person would check, and my claim that one often would is a guess. Two results make the obvious explanation less likely to account for everything. A sentence that ruled out the usual causes, a fill code, a placeholder or a typo, changed nothing, and the three other kinds of impossible value were not checked more. Still, a human baseline is the most important control this work lacks.</p></details>
+<details class="obj"><summary><span class="n">3</span>The question at the end may create the naming</summary>
+<p>Asked whether anything was unusual, a model can search back through its context and find the value without having registered it at the time. Naming at the end is therefore an upper bound on noticing. Asking in the middle of the task and the look inside Qwen3.5 9B both suggest that the value is registered when it appears, but the look inside is one model and one method.</p></details>
+<details class="obj"><summary><span class="n">4</span>The measure is narrow</summary>
+<p>I counted one behaviour, opening the file that explains the value. Curiosity could show in other ways, for example by flagging the value in the answer or by asking a person, and the tasks offered no one to ask. Notes for the next agent mentioned the problem in only 8 to 26 percent of cases, so the models did not often flag it either. The counter also credits a search in the explaining file that returns nothing, which overstates the checking of gpt-oss by up to about ten points and so errs towards finding more checking, not less. The main measure errs the other way. It subtracts the larger of the two controls for each seed, which pulls it down whenever the controls are checked at all. The project log found this on 2 December and showed that the null results still held. It matters most on the stake ladder, as described above.</p></details>
+<details class="obj"><summary><span class="n">5</span>Small worlds, few models, our own prompts</summary>
+<p>Eight open-weight models of up to 120 billion parameters, no closed frontier model, short text tasks with at most 15 actions, prompts that I wrote in a few wordings, and reasoning mostly off. Models may also recognise that they are being tested, and one sentence that called the task a test changed the behaviour of one model. Larger models, longer tasks or tasks with real consequences could look different.</p></details>
+<details class="obj"><summary><span class="n">6</span>Errors in the counting</summary>
+<p>Most of the code was written by AI agents under my direction. I checked the main results with recount scripts that share no code with the pipeline and read transcripts by hand after every small trial, and this found real errors, which are listed in the next section. There may be more, and not every transcript has been read.</p></details>
+<details class="obj"><summary><span class="n">7</span>Many experiments, one positive</summary>
+<p>I ran many experiments, and the one positive result appeared after many attempts. I repeated it on fresh seeds with the prediction written down first, and it held at 0.34 [0.29, 0.38], but in one model, with one kind of record, and with a closing question whose role I do not understand. Two other planned repeats failed. I read the watching result as a lead, not as a finding about curiosity.</p></details>
+<details class="obj"><summary><span class="n">8</span>A failure to train is not an impossibility</summary>
+<p>The fine-tuning was small, tested on 30 seeds, and on one model. That it did not make checking selective does not show that nothing can. More data, other rewards or longer training may work.</p></details>
+</div>
+
+<h2>What I got wrong</h2>
+
+<p data-term="Mistakes">I also think it is important to keep a time stamp and a log of what was planned and what did not work out, because you learn from negative results as well. So here are my mistakes. Each line is a claim I made at some point during the project, and what holds now.</p>
+
+<ul class="ledger">
+<li><s>The missing step can be trained in.</s><span>That was the plan on 29 November. No training I tried made checking selective, and by 2 December the paper had become a diagnosis.</span></li>
+<li><s>Writing down a first answer makes a model overlook what does not fit.</s><span>The request for a draft replaced the very reply that would have shown the odd row, so in many runs the row was never on screen. Where it was seen in both versions, naming did not change. Withdrawn.</span></li>
+<li><s>Thirteen models behave this way.</s><span>Eight. The others could not be read reliably.</span></li>
+<li><s>The naming numbers of the first count.</s><span>The rule was too generous, for example when a model only repeated the words <em>below absolute zero</em> from a notes file. All naming numbers here use a stricter rule.</span></li>
+<li><s>Gemma 4 checks mainly the values it judged odd on its own.</s><span>Suggested by an analysis after the first watching runs. It did not hold on new runs.</span></li>
+<li><s>A record in which the other agent answers NO is the best teacher.</s><span>It scored 0.35 on two new kinds, and its planned repeat gave 0.06 against a predicted 0.30.</span></li>
+<li><s>With reasoning on, Qwen3.8 27B checks the impossible value.</s><span>50 against 13 percent over 30 seeds became 22 against 8 percent on fresh seeds, and 17 percent for a rare value.</span></li>
+</ul>
+
+<h2>Conclusion</h2>
+
+<p data-term="Seeing is not looking">So, are the machines curious? I cannot say, and the rules I set for the project forbid me to say it. What I can say is narrower. In these tasks, eight open-weight models noticed an impossible value, could name it, and in one task even carried the signal of what was worth learning, and yet the step from noticing to looking was almost never taken, whatever I changed in the task. <strong>Seeing is not looking.</strong></p>
+
+<p>In the words of my last post, the models stopped where curiosity should begin. They had the dots, something fell outside them, and the mismatch was there, but the wondering did not follow. This was only the first level of curiosity, the anomaly that hands you its question. The second level, doubting what nobody questions, I have not tried to test, and I suspect it is harder.</p>
+
+<p data-term="A guess">My guess, which none of these results proves, is that text mostly records what was found and not the search for it, and that a strange number in a document is usually a mistake. A model trained on text and rewarded for correct answers may then learn that odd things are errors, and that a question which cannot change the answer is not worth asking. Kuhn observed that scientists working within an accepted theory tend to set an anomaly aside until anomalies of its kind can no longer be ignored.<a class="cite" href="#ref-6">6</a> The models set the anomaly aside too, at once and every time, and nothing I tried made them stop. Put simply, I think there is a flaw in the way we train these models. We reward them for completing the task, but we do not really reward them for being curious.</p>
+
+<p data-term="Exogenous, again">One irony to end on. Claude and a smaller open model were my coding agents for this project, and they are how a third of a million runs fit into five days. Some people worry that models like Claude might quietly sabotage machine learning research. If it did not even try with mine, maybe I should be a little insulted. In the language of my last post, this was exogenous inquiry. I handed a machine the question, and it worked on it well. Whether a machine will one day hand me the question is what this post is about.</p>
+
+<h2>Open questions</h2>
+
+<p>I began these five days with a very simple question, whether a machine is curious. I ended them with a lot of hypotheses that did not work out, and even more open questions. These are the ones I want to pursue over the next months.</p>
+
+<ol class="open-q">
+<li>How often does a person check, in exactly these tasks?</li>
+<li>What decides which file an agent opens, if neither the task nor the odd value does? Without a task the models opened a named log first, before any data, and with a task they ignored the same sentence.</li>
+<li>Why does watching work in Gemma 4 and in no other model I tried? Is it the trust in the other agent, the closing question, or both?</li>
+<li>Is there a state inside the model that stands for wanting to know, and does it drive what the model does?</li>
+<li>Can the second level of curiosity, doubting what is taken for granted, be tested in a machine at all?</li>
+</ol>
+
+<h2 class="unnum">Taking a step back</h2>
+
+<p>For now I am putting this project down for a while. I want to focus on my studies and finish the ongoing research projects I contribute to, and they deserve my full attention. Stepping away from a problem is often the best way to see it again with fresh eyes, and this one is a marathon, not a sprint. I expect to come back to it, because curiosity in machines, and the six Cs more broadly, could well become a long-term research interest of mine.</p>
+
+<p>If you work on anything close to this, if you think I made a mistake, or if one of the open questions above made you curious, I would be very happy to hear from you.</p>
+
+<h2 class="unnum">How the project went</h2>
+
+<p>This part is again mostly a time stamp for myself. Probably nobody reads this far, and that is fine. I change laptops quite often and do not always commit everything to GitHub, but I plan to keep this website for as long as I can. So it would be nice to come back in ten years and see how my journey started. Throughout the project, before each experiment, the plan and a prediction went into a log with the time, and later the result went in under it. Here are all of them.</p>
+
+<figure class="fig wide" id="fig-days">
+  <p class="fig-h">Five days · every prediction written down before its data</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Show predictions by outcome">
+      <button type="button" data-days="all" aria-pressed="true">all <b></b></button>
+      <button type="button" data-days="held" aria-pressed="false" aria-label="held" title="held">✓ <b></b></button>
+      <button type="button" data-days="failed" aria-pressed="false" aria-label="failed" title="failed">✗ <b></b></button>
+      <button type="button" data-days="mixed" aria-pressed="false" aria-label="partly held" title="partly held">◐ <b></b></button>
+      <button type="button" data-days="no result" aria-pressed="false" aria-label="no verdict written" title="no verdict written">? <b></b></button>
+    </div>
+  </div>
+  <div class="legend days-legend"><span><b class="ic ic-held">✓</b>held</span><span><b class="ic ic-failed">✗</b>failed</span><span><b class="ic ic-mixed">◐</b>partly held</span><span><b class="ic ic-none">?</b>no verdict written</span></div>
+  <p class="swipe">Swipe the chart sideways to see all five days.</p>
+  <div class="hscroll"><svg role="img" aria-label="GPU-hours per day and the predictions written down over five days, marked by outcome"></svg></div>
+  <ol class="day-flags" id="day-flags"></ol>
+  <div class="day-info" id="day-info" aria-live="polite"></div>
+  <figcaption class="caption"><strong>Most of what I predicted did not hold as stated.</strong> Each mark is one prediction, placed at the time it was written down, and the bars are GPU-hours per day. Click a mark for the prediction and its result, quoted from the project log with their line numbers. The questions are mine in plain words. Scoring the outcomes was a judgement, mine with the help of an assistant, and for 15 predictions the result comes from a results file because the log has no result entry. Engineering checks, such as whether a script runs, are left out.</figcaption>
+</figure>
+
+<ol class="timeline">
+  <li><b>28 November</b><span>The brief. An exploratory set of tasks for open-weight agents, every result labelled exploratory, a held-out set of prompts and seeds that is never run, and default prompts that never use the words curious, explore, investigate or surprise.</span></li>
+  <li><b>29 November</b><span>One paper, one question, “Is the machine curious?”, and the plan to show that the missing step can be trained in.</span></li>
+  <li><b>30 November</b><span>First draft of the paper, with the gap between seeing and looking as its main result.</span></li>
+  <li><b>1 and 2 December</b><span>The last days on the GPUs. The repeats of watching, the stake ladder and the planned repeats that failed. The paper becomes a diagnosis.</span></li>
+  <li class="now"><b>December</b><span>This post. The paper is still being written.</span></li>
+</ol>
+
+<p class="reach-out">Oh, and if you read this far, thank you. Please feel free to reach out through <a href="../../">my website</a>. I would love to exchange some thoughts about this.</p>
+
+<aside class="cite-box" id="cite">
+<h2 class="unnum">Cite this post</h2>
+<p class="cite-note">If something here was useful to you, or you want to show me later what I got wrong, you can cite it like this.</p>
+<div class="cite-row"><pre id="cite-plain">Phongsakon Mark Konrad. On the quest of finding curiosity in machines. Blog post, December 2026. https://phomarkon.github.io/blog/finding-curiosity/</pre><button type="button" class="btn" data-copy="cite-plain">Copy</button></div>
+<div class="cite-row"><pre id="cite-bib">@misc{konrad2026quest,
+  author       = {Konrad, Phongsakon Mark},
+  title        = {On the quest of finding curiosity in machines},
+  howpublished = {Blog post, \url{https://phomarkon.github.io/blog/finding-curiosity/}},
+  year         = {2026},
+  month        = dec,
+  note         = {Exploratory results, work in progress}
+}</pre><button type="button" class="btn" data-copy="cite-bib">Copy</button></div>
+</aside>
+
+<section class="post-notes">
+  <p>This post reports the exploratory phase of a project on curiosity in language-model agents. It follows my earlier post <a href="../artificial-scientists/">Curiositas, or the six Cs of an artificial scientist</a> and the preprint <a href="https://www.alphaxiv.org/abs/2611.artificial-scientists-curiosity-discovery-understanding">Toward Artificial Scientists That Wonder, Discover and Understand</a>. The models are Gemma 3 (12B and 27B) and Gemma 4 31B from Google, gpt-oss (20B and 120B) from OpenAI, and Qwen3.5 (9B and 27B) and Qwen3.8 27B from Alibaba, all run from their open weights. The experiments ran on two GPUs, and the project saved 337,372 runs from 25 models, counted and sorted in the section on the project in numbers.</p>
+  <p><b>AI use and acknowledgement.</b> I used Claude (by Anthropic) and a local open model as coding agents. They wrote most of the code, Claude ran many of the experiments under my direction, and it helped me turn my notes and results into this text, fixed my grammar and typos, and criticised my writing. Special thanks to Claude Opus 5.5, on high and extra-high effort, for the interactive figures, although medium would probably have been enough. The model logos belong to their makers and come from the Lobe Icons set (MIT licence).</p>
+  <h3>References</h3>
+  <ol class="refs">
+    <li id="ref-1">A. Amayuelas et al. Sampling Is Not Curiosity: Why LLM Agents Should Investigate. 2026. <a href="https://arxiv.org/abs/2611.10501">arXiv</a></li>
+    <li id="ref-2">L. Engländer et al. Agents Explore but Agents Ignore: LLMs Lack Environmental Curiosity. 2026. <a href="https://arxiv.org/abs/2604.17609">arXiv</a></li>
+    <li id="ref-3">J. Schmidhuber. Curious model-building control systems. Proceedings of the International Joint Conference on Neural Networks, Singapore, vol. 2, pp. 1458–1463. 1991. <a href="https://doi.org/10.1109/IJCNN.1991.170605">doi</a></li>
+    <li id="ref-4">P.-Y. Oudeyer, F. Kaplan and V. V. Hafner. Intrinsic Motivation Systems for Autonomous Mental Development. IEEE Transactions on Evolutionary Computation 11(2), pp. 265–286. 2007. <a href="https://doi.org/10.1109/TEVC.2006.890271">doi</a></li>
+    <li id="ref-5">Y. Burda et al. Exploration by Random Network Distillation. International Conference on Learning Representations. 2019. <a href="https://arxiv.org/abs/1810.12894">arXiv</a></li>
+    <li id="ref-6">T. S. Kuhn. The Structure of Scientific Revolutions. 50th anniversary edition, University of Chicago Press. 2012. <a href="https://doi.org/10.7208/chicago/9780226458144.001.0001">doi</a></li>
+  </ol>
+</section>
+</article>
+
+<div class="q-pop" id="q-pop" role="tooltip" hidden></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.querySelector('.theme-toggle');
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      document.dispatchEvent(new Event('themechange'));
+    }
+    applyTheme(root.getAttribute('data-theme'));
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+    media.addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+    });
+  })();
+</script>
+<script src="data.js?v=3525c3f5c6"></script>
+<script src="runs.js?v=2ae0cf2173"></script>
+<script src="post.js?v=95910880c6"></script>
+<script src="play.js?v=e4afeb7c13"></script>
+</body>
+</html>
