@@ -213,7 +213,7 @@ h3 {
   align-items: center;
   gap: 24px;
   min-height: 34px;              /* same height as the theme toggle */
-  margin: -18px 48px 28px 0;     /* line up with the toggle; leave room for it on the right */
+  margin: -18px 0 28px;          /* line up with the theme toggle */
 }
 
 .topnav a {
@@ -407,6 +407,7 @@ body {
     margin: 16px auto;
   }
   .topnav {
+    margin-right: 48px; /* the toggle overlaps the column here */
     margin-top: -2px; /* body margin is 16px here, so the toggle centre is 2px lower */
     margin-bottom: 20px;
     gap: 18px;
@@ -692,3 +693,9 @@ a.term {
 a.term:hover, a.term:focus { color: #1772d0; text-decoration-style: solid; }
 :root[data-theme="dark"] a.term { text-decoration-color: #6cb0ff; }
 :root[data-theme="dark"] a.term:hover { color: #6cb0ff; }
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .topnav {
+    margin-right: 48px; /* keep clear of the theme toggle */
+  }
+}
