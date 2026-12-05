@@ -8,7 +8,7 @@
   --faint: #9a9488; --line: #d8d1c3; --hair: #e5dfd3;
   --imp: #c93d22; --imp-soft: rgba(201, 61, 34, .12);
   --rare: #a5780c; --rare-soft: rgba(165, 120, 12, .15);
-  --ord: #6f7b8a; --ord-soft: rgba(111, 123, 138, .16);
+  --ord: #6f7b8a; --ord-soft: rgba(111, 123, 138, .16); --cool: #2f6db5;
   --say: #2553c2; --say-soft: rgba(37, 83, 194, .10);
   --term: #15171b; --term-ink: #d9dee5; --term-dim: #7f8894; --term-line: #262a31;
   --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
@@ -21,7 +21,7 @@
   --faint: #6d685f; --line: #2d2e32; --hair: #222326;
   --imp: #ff7a5c; --imp-soft: rgba(255, 122, 92, .15);
   --rare: #e4b34d; --rare-soft: rgba(228, 179, 77, .15);
-  --ord: #93a0b0; --ord-soft: rgba(147, 160, 176, .16);
+  --ord: #93a0b0; --ord-soft: rgba(147, 160, 176, .16); --cool: #78a6e6;
   --say: #8eacff; --say-soft: rgba(142, 172, 255, .13);
   --term: #0a0b0d; --term-line: #1d2026;
   color-scheme: dark;
@@ -649,3 +649,34 @@ p .katex { font-size: 1.04em; }
 .mlogo { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; margin-right: .25em; }
 :root[data-theme="dark"] .mlogo.mono, :root[data-theme="dark"] .mlogo-s.mono { filter: invert(1); }
 .try-term .tl-note { color: var(--term-dim); font-style: italic; }
+
+/* a look inside: the model's screen with lens readings on its tokens */
+.in-screen { font: 13.5px/1.75 var(--mono); background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; padding: 14px 16px; overflow-x: auto; color: var(--muted); }
+.in-line { white-space: pre; }
+.in-cmd { color: var(--faint); }
+.in-reply { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--hair); color: var(--ink2); }
+.in-who { color: var(--faint); }
+.in-tok { color: var(--ink); border-radius: 3px; padding: 1px 1px; margin: 0 .5px; box-shadow: inset 0 0 0 1px var(--hair); transition: background .35s ease, box-shadow .2s; cursor: default; }
+.in-tok.in-strong { color: #fff; }
+.in-tok.in-hi, .in-tok:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ink); outline: none; }
+.in-special { font-size: .82em; padding: 1px 5px; letter-spacing: .02em; }
+.in-wide { padding: 1px 3px; }
+#in-map { display: block; width: 100%; margin-top: 14px; }
+#in-map .in-dim { opacity: .35; }
+@media (max-width: 600px) { .in-screen { font-size: 11.5px; padding: 10px 10px; } }
+@media (prefers-reduced-motion: reduce) { .in-tok { transition: none; } }
+
+/* into the J-space: the constellation and its reading rail */
+#fig-jspace canvas { display: block; width: 100%; touch-action: pan-y; }
+.js-rail { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+.js-rail button { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 64px; font: 500 12px var(--mono); padding: 6px 9px;
+  border: 1px solid var(--hair); border-radius: 8px; background: var(--paper); color: var(--ink2); cursor: pointer; transition: background .2s, color .2s; }
+.js-rail button:hover { border-color: var(--ink2); }
+.js-rail button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.js-tok { font-weight: 700; font-size: 13px; }
+.js-pos { font-size: 9.5px; letter-spacing: .04em; opacity: .75; }
+.js-read { font: 11.5px/1.8 var(--mono); color: var(--muted); text-align: center; margin: 10px 0 0; }
+.js-read b { color: var(--ink); }
+.js-r { white-space: nowrap; margin: 0 7px; }
+.js-r::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 5px; }
+@media (max-width: 600px) { .js-rail button { min-width: 0; padding: 5px 7px; } .js-tok { font-size: 12px; } }

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.1/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="post.css?v=5ebc3c5aba">
+  <link rel="stylesheet" href="post.css?v=8949b15b92">
   <script>
     (function () {
       var saved = null;
@@ -304,8 +304,76 @@
   <p class="fig-h">Why not? · six explanations, each with its control</p>
   <div class="why-grid" id="why-grid"></div>
   <div class="why-info" id="why-info" aria-live="polite"></div>
-  <figcaption class="caption"><strong>Six reasons for not checking, and what each test showed.</strong> The verdicts are about these models in these tasks. The look inside covers one model and one method.</figcaption>
+  <figcaption class="caption"><strong>Six reasons for not checking, and what each test showed.</strong> The verdicts are about these models in these tasks. The look inside, below, covers mostly one model.</figcaption>
 </figure>
+
+<h3 id="s-inside">Into the J-space</h3>
+
+<p>Here is what I saw when I looked. A language model passes each word through a stack of layers, and at every layer its state is a long list of numbers. Gurnee and colleagues found that a small part of this state behaves like a workspace. It holds the few concepts the model is poised to put into words at that moment, whether or not it ever says them, and they call it the J-space<button type="button" class="q" data-def="The small set of concepts a model is poised to put into words at a given moment, found with a method based on the Jacobian of its later layers. Its finders treat it as a workspace, which is still a hypothesis." aria-label="Explain this term">?</button>, after the Jacobian used to find it.<a class="cite" href="#ref-7">7</a> A lens<button type="button" class="q" data-def="A map from a model&#x27;s internal state at one layer back to words, which shows what the state is ready to say." aria-label="Explain this term">?</button> reads it out as words. I used the J++ lens,<a class="cite" href="#ref-8">8</a> a sharper version, on Qwen3.5 9B's own runs. It is the closest I could get to the model's “subconscious”, the things it is ready to say and does not. At each position of its screen I measured how much weight six groups of words get, compared with the same run where the row held an ordinary or a rare value.</p>
+
+<figure class="fig wide" id="fig-jspace">
+  <p class="fig-h">Into the J-space · Qwen3.5 9B, what it is poised to say</p>
+  <div class="controls">
+    <button type="button" class="btn" id="js-play">Play</button>
+    <div class="seg" role="group" aria-label="Compare with" id="js-vs">
+      <button type="button" data-v="AN" aria-pressed="true">vs ordinary row</button>
+      <button type="button" data-v="AV" aria-pressed="false">vs rare row</button>
+    </div>
+    <div class="seg" role="group" aria-label="Instruction" id="js-arm">
+      <button type="button" data-a="none" aria-pressed="true">plain task</button>
+      <button type="button" data-a="investigate" aria-pressed="false">told to investigate</button>
+    </div>
+  </div>
+  <canvas id="js-cv" role="img" aria-label="Words from six groups as blobs on a slowly turning bowl. As the model reads past the impossible value, the blobs for odd words swell to about four times their size in the ordinary run, then shrink back before the model acts."></canvas>
+  <div class="js-rail" id="js-rail" role="group" aria-label="Choose the token the model is reading"></div>
+  <p class="js-read" id="js-read" aria-live="polite"></p>
+  <details class="setup"><summary>Setup</summary><dl><dt>Model and runs</dt><dd>Qwen3.5 9B, its own runs of the temperature task (seeds 11000 to 11029), each replayed once up to the action it chose after the row was on screen, plus that action. 26 seeds with all three versions in the plain task, 30 when told to investigate</dd><dt>What a blob shows</dt><dd>the lens's probability on the first tokens of the words of one group, summed, on a log10 scale, averaged over layers 16 to 28, impossible run minus its matched run, paired on seed. Area grows with the factor, the dashed ring is a factor of one</dd><dt>Groups</dt><dd>fixed before the data, in the project log. The words are the ones on the bowl</dd><dt>Caveats</dt><dd>the single word the lens ranks highest at these tokens is mostly junk or punctuation, and at the value it reads words such as “lake”, “ice” and “degrees”, never “impossible”, so the rise is in the weight of a group, not in the top word. At the value the three versions are different tokens, so the clean position is the end of the row. The plain logit lens shows the same rise at the value and a smaller one at the end of the row. Many positions, layers and groups were tested, so read single numbers as exploratory. Places on the bowl, the rings, the grey threads, the dust and the turning are decoration</dd><dt>Source</dt><dd>results/P5_jspace.md, P5_band.csv</dd></dl></details>
+  <figcaption class="caption"><strong>In the J-space, the odd value flares up and fades before the model acts.</strong> Each blob is one word from six groups the lens can read out. Press play, or pick a token below the bowl, to move the reading along the model's own screen. A blob grows with the weight its group gets in the impossible run compared with the matched ordinary or rare run, and its dashed ring is that matched run. Hover a blob for the number and its interval. The lens measured groups, not single words, so all words of a group grow together.</figcaption>
+</figure>
+
+<p>At the end of the impossible row, the words for odd and wrong weigh about four times as much as at the end of an ordinary row, more than for any of 200 matched random groups of words. One row later the extra weight is gone, and when the model writes its next action it is zero. The words for checking, such as “check”, “look” and “log”, barely move at any point, and the control words, such as “river” and “dog”, even lose a little weight at the row. Words of wanting to know, such as “why” and “how”, do rise at the value, but just as much for the rare value, which is perfectly valid. Words that explain a value away, such as “typo”, “noise” and “fine”, rise at the end of the impossible row as well. Told to investigate, the model keeps the odd words alive until its action, about 1.7 times the weight, and still its checking was not clearly selective (0.10, interval −0.13 to 0.33).</p>
+
+<p>Here are the same readings with their exact numbers, on the model's own screen, token by token and at every layer.</p>
+
+<figure class="fig wide" id="fig-inside">
+  <p class="fig-h">What lights up inside · Qwen3.5 9B, read with a lens</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Choose the words" id="in-words">
+      <button type="button" data-w="ODD" aria-pressed="true">odd, wrong</button>
+      <button type="button" data-w="SURPRISE" aria-pressed="false">surprise</button>
+      <button type="button" data-w="WANT" aria-pressed="false">why, how</button>
+      <button type="button" data-w="DISMISS" aria-pressed="false">typo, fine</button>
+      <button type="button" data-w="ACT" aria-pressed="false">check, look</button>
+      <button type="button" data-w="CONTROL" aria-pressed="false">control</button>
+    </div>
+    <div class="seg" role="group" aria-label="Compare with" id="in-vs">
+      <button type="button" data-v="AN" aria-pressed="true">vs ordinary row</button>
+      <button type="button" data-v="AV" aria-pressed="false">vs rare row</button>
+    </div>
+    <div class="seg" role="group" aria-label="Instruction" id="in-arm">
+      <button type="button" data-a="none" aria-pressed="true">plain task</button>
+      <button type="button" data-a="investigate">told to investigate</button>
+    </div>
+  </div>
+  <div class="in-screen" id="in-screen" role="img" aria-label="The model's screen with the impossible row. The positions where the lens was read are coloured by how much more weight the chosen words get than in the matched run."></div>
+  <svg id="in-map" role="img" aria-label="Heat map of the same difference at every layer and position"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>Model and runs</dt><dd>Qwen3.5 9B, its own runs of the temperature task (seeds 11000 to 11029), each replayed once up to the action it chose after the row was on screen, plus that action. 26 seeds with all three versions in the plain task, 30 when told to investigate, fewer for the later rows, which some files do not have</dd><dt>What is measured</dt><dd>the lens's probability on the first token of each word in the group, summed, on a log10 scale, impossible run minus its matched ordinary or rare run, paired on seed, with 95 percent intervals over seeds. The screen shows the mean over layers 16 to 28, the map every layer</dd><dt>Words</dt><dd>the six groups of the J-space figure above, fixed before the data</dd><dt>Caveats</dt><dd>the word the lens ranks highest at these tokens is mostly junk, and at the value it reads words such as “lake” or “ice”, never “impossible”, so the rise is in the weight of a group. At the value the three versions are different tokens, so the clean position is the end of the row. The plain logit lens shows the same rise at the value and a smaller one at the end of the row. Many positions, layers and groups were tested, so read single cells as exploratory</dd><dt>Source</dt><dd>results/P5_jspace.md, P5_band.csv, P5_contrasts.csv</dd></dl></details>
+  <figcaption class="caption"><strong>The odd value is registered, and gone before the decision.</strong> The screen is one real run (seed 11000) with its real next action. A coloured token is a position where I read the lens. The stronger the red, the more weight the chosen words get than in the matched run, blue means less. The map below shows the same difference at every layer, one row per position. Hover a token or a cell for the number and its interval.</figcaption>
+</figure>
+
+
+<p>Seeing is one thing and acting on it another, so I tried to push. I added a direction to the model's internal state, taken from the difference between runs told to investigate and plain runs. Qwen3.5 9B then opened the log far more often, but for every version of the row alike, and the task fell apart. A direction taken from impossible minus rare runs did the same, only less. Random directions did nothing, and neither did the same push at a later layer.</p>
+
+<figure class="fig wide" id="fig-push">
+  <p class="fig-h">Pushing from the inside · Qwen3.5 9B, 30 seeds per row</p>
+  <svg role="img" aria-label="For each push, how often the model opened the log after the impossible, ordinary and rare row, with selective checking and correct answers"></svg>
+  <details class="setup"><summary>Setup</summary><dl><dt>Push</dt><dd>a fixed vector added to the model's state at one layer, at every position, scaled to 0.3 times the typical size of that state. Directions: investigate = mean state when told to investigate minus plain, impossible minus rare = mean state with the impossible row minus the rare row, both fitted on separate seeds (300 to 319), and two random directions</dd><dt>Runs</dt><dd>the same 30 seeds (11000 to 11029) in every row, each with all three versions of the row. Selective checking is computed per seed, with a 95 percent bootstrap interval</dd><dt>Source</dt><dd>results/steer1_steer1.md, steer1_episodes.csv</dd></dl></details>
+  <figcaption class="caption"><strong>Pushing changes how much the model looks, never when.</strong> Each row is one push. The dots are how often the model opened the log after the <span class="k-imp">impossible</span>, <span class="k-ord">ordinary</span> and <span class="k-rare">rare</span> row. When the dots move, they move together. Beside each row, selective checking with its interval and the share of correct answers. Hover a row for the details.</figcaption>
+</figure>
+
+<p>Inside the same model I also found 50 neurons that respond more strongly to the impossible row than to an ordinary or a rare one. Turning them up or down, or copying them from one run into another, did not move the model's probability of choosing to open the log, just as with random neurons. Adding or removing a want-to-know direction from the lens at the value itself changed none of 140 actions. And on Gemma 4, a probe<button type="button" class="q" data-def="A small classifier trained to read a property, such as whether the model judged a value odd, from the model&#x27;s internal state." aria-label="Explain this term">?</button> could read from the internal state quite reliably whether the model would later call the value odd, but no better than the model's own yes or no answer.</p>
+
+<p>So the odd value is registered inside, and the signal fades before the decision. Everything I could push changed how much the model looked, never when. This is two models and a handful of methods, and a lens shows only part of what a model holds, so I take it as a lead and not as a mechanism.</p>
 
 <h2 id="s-lp">Third finding: the signal is there, and they ignore it</h2>
 
@@ -394,7 +462,7 @@
 
 <p data-term="A rule">One instruction did work, and it is the most instructive result of the project. Asked neutrally for advice to the next agent, Gemma 4 wrote that it should “always inspect the data for anomalies, such as impossible physical values (e.g., temperatures below absolute zero)”. A fresh Gemma 4 given that sentence checked selectively in the temperature task (0.93 over 60 seeds) and not at all for the three other kinds of impossible value (0.00 over 180 seeds). This is what my last post said a rule would do. It works in the situation it was written for and nowhere else.</p>
 
-<p>Then I tried training. I fine-tuned a small add-on (a LoRA<button type="button" class="q" data-def="A small set of extra parameters trained on top of a fixed model. It changes the model&#x27;s behaviour without retraining the whole model." aria-label="Explain this term">?</button>) to Qwen3.5 9B on its own best runs of the card and machine tasks, where best meant the runs whose actions should teach most under the rules of the task, by an exact calculation. On the file task, which it never saw in training, selective checking was 0.03 after training over 30 seeds, no better than with the task score as the reward. My first idea for a reward, the model's own change of belief, had already failed its sanity check, since the model changed its mind more for things it already knew and for random results than for the learnable machine. Steering<button type="button" class="q" data-def="Adding a chosen direction to the internal state of a model while it runs, to see whether its behaviour follows." aria-label="Explain this term">?</button> the model's internal state towards investigating changed how much it looked, but not when. And training Qwen3.5 9B on the runs of another model that had checked selectively passed on the habit of checking, but not its condition, so the student opened the file about as often for ordinary data as for impossible data.</p>
+<p>Then I tried training. I fine-tuned a small add-on (a LoRA<button type="button" class="q" data-def="A small set of extra parameters trained on top of a fixed model. It changes the model&#x27;s behaviour without retraining the whole model." aria-label="Explain this term">?</button>) to Qwen3.5 9B on its own best runs of the card and machine tasks, where best meant the runs whose actions should teach most under the rules of the task, by an exact calculation. On the file task, which it never saw in training, selective checking was 0.03 after training over 30 seeds, no better than with the task score as the reward. My first idea for a reward, the model's own change of belief, had already failed its sanity check, since the model changed its mind more for things it already knew and for random results than for the learnable machine. Steering<button type="button" class="q" data-def="Adding a chosen direction to the internal state of a model while it runs, to see whether its behaviour follows." aria-label="Explain this term">?</button> the model's internal state towards investigating changed how much it looked, but not when, as the look inside showed. And training Qwen3.5 9B on the runs of another model that had checked selectively passed on the habit of checking, but not its condition, so the student opened the file about as often for ordinary data as for impossible data.</p>
 
 <aside class="pred" data-o="failed"><p class="pred-h"><span>Written down before the data · 30 Nov 10:52</span><b class="stamp" title="failed" aria-label="failed">✗</b></p><p class="pred-plain">Trained on the runs whose actions taught most, Qwen3.5 9B checks selectively on the file task it never saw, at 0.3 or more, without losing accuracy.</p><details><summary>The entry in the project log</summary><p class="pred-q"><span>Prediction (LOGS.md, line 3482)</span>Success = SC(ig_oracle) ≥ +0.3 with acc(ig_oracle) ≥ acc(base) − 0.05 and parse-fail ≤ base + 0.05.</p><p class="pred-r"><span>What happened, as logged at 30 Nov 12:08</span>ig_oracle held-out T4 SC +0.03 [-0.10, +0.17] vs base +0.00; gate (+0.3) failed.</p></details></aside>
 
@@ -487,7 +555,7 @@
   <div class="test" role="row">
     <p class="test-h" role="rowheader"><span>3</span>Inside the model</p>
     <p class="test-q" role="cell">A state that stands for wanting to know drives what the model does.</p>
-    <p class="test-a" role="cell">The odd value is visible inside Qwen3.5 9B at the row and gone when it chooses the next action. Probes<button type="button" class="q" data-def="A small classifier trained to read a property, such as whether the model judged a value odd, from the model&#x27;s internal state." aria-label="Explain this term">?</button> on Gemma 4 read no more than the model's own yes or no answer, and steering changed how much models looked but not when.</p>
+    <p class="test-a" role="cell">The odd value is visible inside Qwen3.5 9B at the row and gone when it chooses the next action. Probes<button type="button" class="q" data-def="A small classifier trained to read a property, such as whether the model judged a value odd, from the model&#x27;s internal state." aria-label="Explain this term">?</button> on Gemma 4 read no more than the model's own yes or no answer, and steering Qwen3.5 9B changed how much it looked but not when.</p>
   </div>
 </div>
 
@@ -614,6 +682,8 @@
     <li id="ref-4">P.-Y. Oudeyer, F. Kaplan and V. V. Hafner. Intrinsic Motivation Systems for Autonomous Mental Development. IEEE Transactions on Evolutionary Computation 11(2), pp. 265–286. 2007. <a href="https://doi.org/10.1109/TEVC.2006.890271">doi</a></li>
     <li id="ref-5">Y. Burda et al. Exploration by Random Network Distillation. International Conference on Learning Representations. 2019. <a href="https://arxiv.org/abs/1810.12894">arXiv</a></li>
     <li id="ref-6">T. S. Kuhn. The Structure of Scientific Revolutions. 50th anniversary edition, University of Chicago Press. 2012. <a href="https://doi.org/10.7208/chicago/9780226458144.001.0001">doi</a></li>
+    <li id="ref-7">W. Gurnee, N. Sofroniew, A. Pearce, M. Piotrowski et al. Verbalizable Representations Form a Global Workspace in Language Models. 2026. <a href="https://arxiv.org/abs/2607.15495">arXiv</a></li>
+    <li id="ref-8">K. Ayonrinde and J. Lindsey. J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses. LessWrong. 2026. <a href="https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr">post</a></li>
   </ol>
 </section>
 </article>
@@ -644,9 +714,9 @@
     });
   })();
 </script>
-<script src="data.js?v=3525c3f5c6"></script>
+<script src="data.js?v=4677c7a901"></script>
 <script src="runs.js?v=2ae0cf2173"></script>
-<script src="post.js?v=95910880c6"></script>
+<script src="post.js?v=cb9f1c31a0"></script>
 <script src="play.js?v=e4afeb7c13"></script>
 </body>
 </html>
