@@ -680,3 +680,22 @@ p .katex { font-size: 1.04em; }
 .js-r { white-space: nowrap; margin: 0 7px; }
 .js-r::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 5px; }
 @media (max-width: 600px) { .js-rail button { min-width: 0; padding: 5px 7px; } .js-tok { font-size: 12px; } }
+
+/* card game */
+.cg { display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: center; }
+.cg-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 12px; box-shadow: 3px 3px 0 var(--paper2); transform: rotate(-1.5deg); }
+.cg-r { font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px !important; }
+.cg-q { font: italic 16px/1.4 var(--serif); color: var(--ink); margin: 0 0 14px !important; }
+.cg-b { display: flex; gap: 8px; margin: 0 !important; }
+.cg-b span { white-space: nowrap; font: 600 10.5px var(--mono); padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink2); }
+.cg-key { font: 11px var(--mono); color: var(--muted); margin: 0 0 10px !important; display: flex; align-items: center; gap: 6px; }
+.cg-key .cg-k { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-left: 10px; }
+.cg-key .cg-k:first-child { margin-left: 0; }
+.cg-row { margin: 0 0 12px; }
+.cg-l { font: 12px var(--mono); color: var(--ink2); margin: 0 0 4px !important; }
+.cg-t { display: flex; align-items: center; gap: 8px; height: 14px; margin: 3px 0; }
+.cg-t i { display: block; height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.cg-t b { font: 600 11px var(--mono); color: var(--ink2); }
+.cg-p { background: var(--ord); }
+.cg-c { background: var(--say); }
+@media (max-width: 640px) { .cg { grid-template-columns: 1fr; gap: 18px; } .cg-card { max-width: 280px; } }
