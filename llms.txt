@@ -22,7 +22,7 @@ I have a broad interest in machine learning. Right now I am most curious about t
 
 The full list is at https://phomarkon.github.io/publications/.
 
-- [Fact-Check Your Information (FYI): A Design Probe to Understand How People Actually Fact-Check Data-Driven Articles](https://arxiv.org/abs/2608.06804). Third author. IEEE VIS 2026, IEEE TVCG 2027 (in press).
+- [Fact-Check Your Information (FYI): A Design Probe to Understand How People Actually Fact-Check Data-Driven Articles](https://arxiv.org/abs/2608.06804). Third author. IEEE VIS 2026 (IEEE TVCG, to appear).
 - [Beyond Major Floods: Deep Learning for Detecting Shallow Water Inundation in Agricultural Areas](https://www.sciencedirect.com/science/article/pii/S1877050925028194). First author. KES 2025.
 - [A Path Already Walked: On Inheriting Network-Neuroscience Tools for Mechanistic Interpretability](https://openreview.net/forum?id=dSfjkJB3bQ). First author. Workshop on Mechanistic Interpretability, ICML 2026, virtual poster.
 - [Architecture Without Architects: How AI Coding Agents Shape Software Architecture](https://arxiv.org/abs/2604.04990). First author. SAGAI Workshop, IEEE ICSA 2026.

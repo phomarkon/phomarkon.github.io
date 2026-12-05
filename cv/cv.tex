@@ -2,6 +2,12 @@
 \documentclass[10pt,a4paper,sans]{moderncv}
 \moderncvstyle{classic}
 \moderncvcolor{black}
+% Text labels instead of Font Awesome icons, so the PDF text extracts cleanly
+\renewcommand*{\emailsymbol}{Email:~}
+\renewcommand*{\homepagesymbol}{Web:~}
+\renewcommand*{\linkedinsocialsymbol}{LinkedIn:~}
+\renewcommand*{\githubsocialsymbol}{GitHub:~}
+\renewcommand*{\orcidsocialsymbol}{ORCID:~}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
@@ -12,8 +18,8 @@
 \setlength{\footskip}{12pt}
 \setlength{\parskip}{0pt}
 \setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
-% Small icon links for publications
-\newcommand{\iconlink}[3]{\href{#2}{{\footnotesize #1}\,#3}}
+% Text links for publications
+\newcommand{\iconlink}[3]{\href{#2}{#3}} % first argument (icon) kept for compatibility, not printed
 \AtBeginDocument{\hypersetup{colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black}}
 
 \name{Phongsakon Mark}{Konrad}
@@ -41,16 +47,16 @@
 \cventry{2023--2026}{Bachelor of Science in Engineering, Software Engineering}{\href{https://www.sdu.dk/}{University of Southern Denmark}}{S\o nderborg, Denmark}{}{Graduated June 2026. GPA \textbf{10.7/12}, thesis \textbf{12/12}. Thesis \emph{Heimdall} with Tim Lukas Adam (equal contribution), \textbf{best bachelor thesis} in a cohort of more than 100 students, chosen by the head of the programme.}
 
 \section{Research Experience}
-\cventry{Jan 2026--present}{Student Researcher}{\href{https://www.sdu.dk/en/forskning/cis/laboratories/data-and-intelligence-lab}{Data \& Intelligence Lab}, then \href{https://aiml-sdu.github.io}{Applied and Interpretable ML Group} (from summer 2026), University of Southern Denmark (supervised by Assoc.~Prof.~\href{https://sayvaz-mmmi.github.io/}{Serkan Ayvaz})}{S\o nderborg, Denmark, remote since Oct 2026}{}{Led my own projects from the question to the paper, including the NeurIPS 2026 paper and three ICML 2026 workshop papers as first author.}
-\cventry{Dec 2025--Sep 2026}{Student Researcher}{\href{https://datavisards.com/}{DataVISards Lab}, Hong Kong University of Science and Technology (with Asst.~Prof.~\href{https://narechania.com/}{Arpit Narechania})}{Remote}{}{Started during my exchange semester and continued remotely. A study of how people fact-check data-driven articles, published at IEEE VIS 2026 (IEEE TVCG, to appear).}
-\cventry{Sep 2024--Dec 2025}{Student Research Assistant}{\href{https://www.sdu.dk/en/forskning/cis/laboratories/data-and-intelligence-lab}{University of Southern Denmark Data \& Intelligence Lab}}{S\o nderborg, Denmark}{}{Built machine-learning pipelines and helped with study design, papers, grant proposals and datasets across the lab's projects. From my second year, I also led my own projects under the supervision of Assoc.~Prof.~Serkan Ayvaz.}
+\cventry{Jan 2026--\newline present}{Student Researcher}{\href{https://www.sdu.dk/en/forskning/cis/laboratories/data-and-intelligence-lab}{Data \& Intelligence Lab}, then \href{https://aiml-sdu.github.io}{Applied and Interpretable ML Group} (from summer 2026), University of Southern Denmark (supervised by Assoc.~Prof.~\href{https://sayvaz-mmmi.github.io/}{Serkan Ayvaz})}{S\o nderborg, Denmark, remote since Oct 2026}{}{Led my own projects from the question to the paper, including the NeurIPS 2026 paper and three ICML 2026 workshop papers as first author.}
+\cventry{Dec 2025--\newline Sep 2026}{Student Researcher}{\href{https://datavisards.com/}{DataVISards Lab}, Hong Kong University of Science and Technology (with Asst.~Prof.~\href{https://narechania.com/}{Arpit Narechania})}{Remote}{}{Started during my exchange semester and continued remotely. A study of how people fact-check data-driven articles, published at IEEE VIS 2026 (IEEE TVCG, to appear).}
+\cventry{Sep 2024--\newline Dec 2025}{Student Research Assistant}{\href{https://www.sdu.dk/en/forskning/cis/laboratories/data-and-intelligence-lab}{University of Southern Denmark Data \& Intelligence Lab}}{S\o nderborg, Denmark}{}{Built machine-learning pipelines and helped with study design, papers, grant proposals and datasets across the lab's projects. From my second year, I also led my own projects under the supervision of Assoc.~Prof.~Serkan Ayvaz.}
 
 \section{Publications}
 \cvitem{}{\small My name is in bold and $^*$ marks equal contribution. Summaries and code on \href{https://phomarkon.github.io/publications/}{my website}.}
 \subsection{Conference and Journal}
 \cvitem{2026}{\textbf{P.~M.~Konrad}, T.~Tanyel, S.~Ayvaz. \emph{Routing Subspaces: Auditing Evaluation-to-Deployment Mismatch in Fine-Tuned Language Models}. \textit{Conference on Neural Information Processing Systems (NeurIPS)}, 2026, main track, poster. \iconlink{\faFile[regular]}{https://arxiv.org/abs/2607.20436}{arXiv} \enspace \iconlink{\faGlobe}{https://aiml-sdu.github.io/routing-subspaces-page/}{project} \enspace \iconlink{\faCode}{https://github.com/aiml-sdu/routing-subspaces}{code}}
 \cvitem{2026}{\textbf{P.~M.~Konrad}, A.-A.~Popa, Y.~Sabzehmeidani, L.~Zhong, M.~Tripathy, A.~Constantinescu, E.~A.~Liehn, S.~Ayvaz. \emph{Challenges in Deep Learning-Based Small Organ Segmentation: A Benchmarking Perspective for Medical Research with Limited Datasets}. \textit{Biomedical Signal Processing and Control} 128, 111226, 2026. \iconlink{\faBook}{https://doi.org/10.1016/j.bspc.2026.111226}{DOI} \enspace \iconlink{\faFile[regular]}{https://arxiv.org/abs/2509.05892}{arXiv} \enspace \iconlink{\faGlobe}{https://aiml-sdu.github.io/small-organ-segmentation-page/}{project}}
-\cvitem{2026}{N.-T.~Thinh$^*$, Y.~Du$^*$, \textbf{P.~M.~Konrad}, A.~Narechania. \emph{Fact-Check Your Information (FYI): A Design Probe to Understand How People Actually Fact-Check Data-Driven Articles}. \textit{IEEE VIS 2026}, \textit{IEEE Transactions on Visualization and Computer Graphics}, 2027, in press. \iconlink{\faFile[regular]}{https://arxiv.org/abs/2608.06804}{arXiv} \enspace \iconlink{\faGlobe}{https://datavisards.com/projects/2027-paper-fyi/}{project} \enspace \iconlink{\faCode}{https://github.com/DataVisards/FYI}{code}}
+\cvitem{2026}{N.-T.~Thinh$^*$, Y.~Du$^*$, \textbf{P.~M.~Konrad}, A.~Narechania. \emph{Fact-Check Your Information (FYI): A Design Probe to Understand How People Actually Fact-Check Data-Driven Articles}. \textit{IEEE VIS 2026} (IEEE TVCG, to appear). \iconlink{\faFile[regular]}{https://arxiv.org/abs/2608.06804}{arXiv} \enspace \iconlink{\faGlobe}{https://datavisards.com/projects/2027-paper-fyi/}{project} \enspace \iconlink{\faCode}{https://github.com/DataVisards/FYI}{code}}
 \cvitem{2025}{\textbf{P.~M.~Konrad}, T.~Tanyel, S.~Ayvaz. \emph{Beyond Major Floods: Deep Learning for Detecting Shallow Water Inundation in Agricultural Areas}. \textit{KES 2025}, Procedia Computer Science 270, 301--310. \iconlink{\faBook}{https://doi.org/10.1016/j.procs.2025.09.149}{DOI} \enspace \iconlink{\faGlobe}{https://aiml-sdu.github.io/beyond-major-floods-page/}{project}}
 \needspace{3\baselineskip}\subsection{Workshop Papers (non-archival)}
 \cvitem{2026}{\textbf{P.~M.~Konrad}, T.~Tanyel, S.~Ayvaz. \emph{Self-Reports Do Not Identify Self-Models: An Identifiability Test for Counterfactual Reports}. \textit{Philosophy of Machine Learning Workshop at ICML 2026}, oral. \iconlink{\faComments[regular]}{https://openreview.net/forum?id=iBq4yYwYfd}{OpenReview} \enspace \iconlink{\faFile[regular]}{https://arxiv.org/abs/2609.32449}{arXiv} \enspace \iconlink{\faGlobe}{https://aiml-sdu.github.io/self-reports-page/}{project}}
@@ -77,9 +83,9 @@
 \cvitem{2023}{\textbf{Winner}, SDU Case Competition, 30+ international teams of six from Germany and Scandinavia.}
 
 \section{Teaching, Talks and Service}
-\cvitem{Jan--Aug 2026}{\textbf{Teaching Assistant, Artificial Intelligence}, University of Southern Denmark. Led exercise sessions, helped design lab assignments and built \href{https://aiml-sdu.github.io/ai101/}{interactive course material}.}
+\cvitem{Jan--Aug\newline 2026}{\textbf{Teaching Assistant, Artificial Intelligence}, University of Southern Denmark. Led exercise sessions, helped design lab assignments and built \href{https://aiml-sdu.github.io/ai101/}{interactive course material}.}
 
-\cvitem{Feb 2026}{{\footnotesize\faMicrophone}\,\textbf{Agentic Engineering in Practice}, invited talk, first House of Software S\o nderborg event, 100+ attendees.}
+\cvitem{Feb 2026}{\textbf{Agentic Engineering in Practice}, invited talk, first House of Software S\o nderborg event, 100+ attendees.}
 
 \cvitem{2025--2026}{\textbf{Student Member}, Educational Committee, Software Engineering programme, SDU.}
 
