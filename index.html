@@ -66,6 +66,12 @@
       </p>
 
       <p class="summary">
+        I grew up in Thailand and moved to Germany when I was 13.
+        After school I served in the German Navy, then moved to Denmark to study Software Engineering at SDU.
+        During my studies, I co-founded a few startups, some of which worked out, and then left them to focus on research.
+      </p>
+
+      <p class="summary">
         I have a broad interest in machine learning. Right now I am most curious about two things.
         The first is interpretability: what do models actually represent, and does that match what they use or tell us?
         The second is autonomous agents for knowledge discovery: what can today's models really do as researchers, and how could we make them better?
@@ -81,7 +87,8 @@
       </p>
 
       <p class="summary">
-        In my free time, I try to read more and play guitar, and right now I am into calisthenics.
+        In my free time, I read, lately mostly the Stoics.
+        I used to play electric guitar, mostly blues and rock, and I want to pick it up again soon.
       </p>
 
       <div class="contacts" aria-label="Contact links">
@@ -139,36 +146,36 @@
      Selected Publications
      ================================================================= -->
 <a id="selected"></a><a id="publications"></a>
-<h2>Selected Publications</h2>
+<h2 class="sec sec-pubs">Selected Publications</h2>
 <ol class="ol-pubs ol-selected">
   <li>
     <p class="papertitle">Routing Subspaces: Auditing Evaluation-to-Deployment Mismatch in Fine-Tuned Language Models</p>
     <p class="authors"><em class="me">Phongsakon Mark Konrad</em>, Toygar Tanyel, Serkan Ayvaz. <span class="paper-venue">NeurIPS 2026</span> (main track, poster).</p>
-    <p class="tldr">In models fine-tuned to have this gap, changing one direction inside the model shrinks it in ten of twelve settings and closes it in four, while matched controls do not. The two settings where it does not work are both sycophancy, where one direction seems not to be enough.</p>
+    <p class="tldr">Fine-tuning can make a model look fixed under evaluation-style prompts while the behaviour persists in ordinary use. Changing one direction inside the model shrinks this gap in ten of twelve settings, and random directions do not. The two failures are both sycophancy.</p>
     <p class="links"><a class="ico-doc" href="https://arxiv.org/abs/2607.20436" rel="external noopener">arXiv</a> / <a class="ico-web" href="https://aiml-sdu.github.io/routing-subspaces-page/" rel="external noopener">project page</a> / <a class="ico-code" href="https://github.com/aiml-sdu/routing-subspaces" rel="external noopener">code</a></p>
   </li>
   <li>
     <p class="papertitle">Self-Reports Do Not Identify Self-Models: An Identifiability Test for Counterfactual Reports</p>
     <p class="authors"><em class="me">Phongsakon Mark Konrad</em>, Toygar Tanyel, Serkan Ayvaz. <span class="paper-venue">Philosophy of Machine Learning Workshop, ICML 2026</span> (oral).</p>
-    <p class="tldr">We change a model's internal state and ask it to report the change. Across three open models, wrong examples in the prompt pull the reports towards the wrong answer. We propose a test that keeps the change fixed and swaps the examples. We also prove that the reports alone cannot show whether the model read its own state or only the prompt.</p>
+    <p class="tldr">We change a model's internal state and ask it to report the change. Wrong examples in the prompt pull the report with them. We prove that reports alone cannot show whether the model read its own state or the prompt, and propose a test that keeps the change fixed and swaps the examples.</p>
     <p class="links"><a class="ico-doc" href="https://openreview.net/forum?id=iBq4yYwYfd" rel="external noopener">OpenReview</a> / <a class="ico-doc" href="https://arxiv.org/abs/2609.32449" rel="external noopener">arXiv</a> / <a class="ico-web" href="https://aiml-sdu.github.io/self-reports-page/" rel="external noopener">project page</a></p>
   </li>
   <li>
     <p class="papertitle">Decoded but Unused: Instruction Tuning Routes Moral Framing into the Judgment Readout</p>
     <p class="authors"><em class="me">Phongsakon Mark Konrad</em>, Toygar Tanyel, Serkan Ayvaz. <span class="paper-venue">Workshop on Mechanistic Interpretability, ICML 2026</span> (poster).</p>
-    <p class="tldr">In Gemma-3-4B, a linear probe can read moral framing from the model both before and after instruction tuning. Only after tuning does it change the model's verdict, and at one layer it lines up with the judgement readout 8.4 times more strongly. Tuning changes how the information is used, not whether it is there. The shift in the verdict shows up in all ten instruction-tuned models we tested.</p>
+    <p class="tldr">A probe can read moral framing from Gemma-3-4B before and after instruction tuning, but only after tuning does the framing change the verdict. Tuning changes how the information is used, not whether it is there. The shift shows up in all ten instruction-tuned models we tested.</p>
     <p class="links"><a class="ico-doc" href="https://openreview.net/forum?id=da9ylT2doy" rel="external noopener">OpenReview</a> / <a class="ico-doc" href="https://openreview.net/pdf?id=da9ylT2doy" rel="external noopener">PDF</a> / <a class="ico-web" href="https://aiml-sdu.github.io/decoded-but-unused-page/" rel="external noopener">project page</a> / <a class="ico-code" href="https://github.com/aiml-sdu/decoded-but-unused" rel="external noopener">code</a></p>
   </li>
   <li>
     <p class="papertitle">Toward Artificial Scientists That Wonder, Discover and Understand</p>
     <p class="authors"><em class="me">Phongsakon Mark Konrad</em>. <span class="paper-venue">alphaXiv preprint</span>, 2026.</p>
-    <p class="tldr">What must a machine be able to do, and keep doing, to count as a scientist? I argue for a cycle of six capacities in three pairs: curiosity and creativity, causality and criticism, comprehension and communication. Today's systems join the cycle at creativity, after a person has given them the question. Curiosity is the part they lack. The cycle comes from historical examples, not experiments, and how to test curiosity in a machine is still open.</p>
+    <p class="tldr">What must a machine be able to do to count as a scientist? I propose a cycle of six capacities, from curiosity to communication. Today's systems join at creativity, after a person gives them the question. Curiosity is what they lack. The argument rests on historical examples, not experiments.</p>
     <p class="links"><a class="ico-doc" href="https://www.alphaxiv.org/abs/2611.artificial-scientists-curiosity-discovery-understanding" rel="external noopener">alphaXiv</a> / <a class="ico-web" href="blog/artificial-scientists/">blog post</a></p>
   </li>
   <li>
     <p class="papertitle">Challenges in Deep Learning-Based Small Organ Segmentation: A Benchmarking Perspective for Medical Research with Limited Datasets</p>
     <p class="authors"><em class="me">Phongsakon Mark Konrad</em>, Andrei-Alexandru Popa, Yaser Sabzehmeidani, Liang Zhong, Madhulika Tripathy, Andrei Constantinescu, Elisa A. Liehn, Serkan Ayvaz. <span class="paper-venue">Biomedical Signal Processing and Control 128, 111226, 2026</span>.</p>
-    <p class="tldr">We compare ten segmentation models, from classic CNNs to foundation models, on nine histology images of carotid arteries. Under distribution shift the foundation models hold up and the classic ones fail. But the ranking changes between datasets and between data splits, and the top models' confidence intervals overlap. With this little data, a leaderboard says less than it seems.</p>
+    <p class="tldr">We compare ten segmentation models on nine histology images. Under distribution shift, foundation models hold up and classical architectures fail. But the ranking changes between datasets and splits, so with this little data a leaderboard says less than it seems.</p>
     <p class="links"><a class="ico-doc" href="https://www.sciencedirect.com/science/article/pii/S1746809426017805" rel="external noopener">journal</a> / <a class="ico-doc" href="https://arxiv.org/abs/2509.05892" rel="external noopener">arXiv</a> / <a class="ico-web" href="https://aiml-sdu.github.io/small-organ-segmentation-page/" rel="external noopener">project page</a></p>
   </li>
 </ol>
@@ -178,7 +185,7 @@
      Blog
      ================================================================= -->
 <a id="blog"></a>
-<h2>Blog</h2>
+<h2 class="sec sec-blog">Blog</h2>
 <p class="section-note">A place where I dump my thoughts and make a time stamp for my future self or AI finding me :)</p>
 <!-- Show the three newest posts here, newest first. Every post is listed on blog/index.html. -->
 <ol class="ol-pubs ol-selected">
@@ -203,7 +210,7 @@
      comment markers around the section below so it shows on the page.
      =================================================================
 <a id="questions"></a>
-<h2>Questions I'm thinking about</h2>
+<h2 class="sec sec-questions">Questions I'm thinking about</h2>
 <ul class="research-questions">
   <li>TODO(mark)</li>
   <li>TODO(mark)</li>
@@ -213,44 +220,93 @@
 <!-- =================================================================
      News
      ================================================================= -->
-<a id="news"></a>
-<h2>News</h2>
-<table width="100%" cellspacing="0" cellpadding="0" border="0" class="news-table">
+<a id="news"></a><a id="timeline"></a>
+<h2 class="sec sec-timeline">Personal Timeline</h2>
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="news-table" id="timeline-table">
+  <tr class="news-row">
+    <td><b>Dec 2026</b></td>
+    <td><span class="tl-mark tl-blog" aria-hidden="true"></span>Wrote my second <a href="blog/">blog</a> post, <a href="blog/finding-curiosity/">On the quest of finding curiosity in machines</a>, on whether language-model agents look into what they notice.</td>
+  </tr>
   <tr class="news-row">
     <td><b>Nov 2026</b></td>
-    <td>Wrote my first <a href="blog/">blog</a> post, <a href="blog/artificial-scientists/">Curiositas, or the six Cs of an artificial scientist</a>, on what a machine would need to count as a scientist.</td>
+    <td><span class="tl-mark tl-blog" aria-hidden="true"></span>Wrote my first <a href="blog/">blog</a> post, <a href="blog/artificial-scientists/">Curiositas, or the six Cs of an artificial scientist</a>, on what a machine would need to count as a scientist.</td>
   </tr>
   <tr class="news-row">
     <td><b>Oct 2026</b></td>
-    <td>Started the MSc in Machine Learning at the <strong>University of Tübingen</strong> as a Master's Scholar of the <a href="https://eliza.school/" rel="external noopener">Zuse School ELIZA</a>.</td>
+    <td><span class="tl-mark tl-edu" aria-hidden="true"></span>Started the MSc in Machine Learning at the <strong>University of Tübingen</strong> as a Master's Scholar of the <a href="https://eliza.school/" rel="external noopener">Zuse School ELIZA</a>.</td>
   </tr>
   <tr class="news-row">
     <td><b>Sep 2026</b></td>
-    <td><a href="https://arxiv.org/abs/2607.20436" rel="external noopener">Routing Subspaces</a> was accepted at NeurIPS 2026.</td>
+    <td><span class="tl-mark tl-paper" aria-hidden="true"></span><a href="https://arxiv.org/abs/2607.20436" rel="external noopener">Routing Subspaces</a> was accepted at NeurIPS 2026.</td>
   </tr>
   <tr class="news-row">
     <td><b>Aug 2026</b></td>
-    <td>Our <a href="https://www.sciencedirect.com/science/article/pii/S1746809426017805" rel="external noopener">small-organ segmentation benchmark</a> was accepted at Biomedical Signal Processing and Control.</td>
+    <td><span class="tl-mark tl-paper" aria-hidden="true"></span>Our <a href="https://www.sciencedirect.com/science/article/pii/S1746809426017805" rel="external noopener">small-organ segmentation benchmark</a> was accepted at Biomedical Signal Processing and Control.</td>
   </tr>
   <tr class="news-row">
     <td><b>Jul 2026</b></td>
-    <td>Three papers at ICML 2026 workshops, one oral at the Philosophy of Machine Learning Workshop and two posters at the Workshop on Mechanistic Interpretability.</td>
+    <td><span class="tl-mark tl-paper" aria-hidden="true"></span>Three papers at ICML 2026 workshops, one oral at the Philosophy of Machine Learning Workshop and two posters at the Workshop on Mechanistic Interpretability.</td>
   </tr>
   <tr class="news-row">
     <td><b>Jun 2026</b></td>
-    <td>My BSc thesis with Tim Lukas Adam, Heimdall: Only the Safe Shall Pass, was chosen by the head of the programme as the best in a cohort of more than 100 students. I graduated with a GPA of 10.7/12, and the thesis got 12/12.</td>
+    <td><span class="tl-mark tl-edu" aria-hidden="true"></span>Admitted to the <a href="https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmsl" rel="external noopener">MPhil in Machine Learning and Machine Intelligence</a> at <strong>Cambridge</strong>, the <a href="https://uni-tuebingen.de/en/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/studium/studierende/lehre-studienorganisation/studiengaenge/machine-learning/" rel="external noopener">MSc Machine Learning</a> at <strong>Tübingen</strong> and the <a href="https://studies.ku.dk/masters/it-and-cognition/" rel="external noopener">MSc IT and Cognition</a> at <strong>Copenhagen</strong>. I chose Tübingen for its two-year, research-oriented programme.</td>
   </tr>
-  <tr class="news-row">
+  <tr class="news-row tl-old">
+    <td><b>Jun 2026</b></td>
+    <td><span class="tl-mark tl-award" aria-hidden="true"></span>My BSc thesis with Tim Lukas Adam, Heimdall: Only the Safe Shall Pass, was chosen by the head of the programme as the best in a cohort of more than 100 students. I graduated with a GPA of 10.7/12, and the thesis got 12/12.</td>
+  </tr>
+  <tr class="news-row tl-old">
     <td><b>Jan 2026</b></td>
-    <td>Kept working with the DataVISards group at HKUST after my exchange semester in Hong Kong.</td>
+    <td><span class="tl-mark tl-research" aria-hidden="true"></span>Kept working with the DataVISards group at HKUST after my exchange semester in Hong Kong.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>2025</b></td>
+    <td><span class="tl-mark tl-paper" aria-hidden="true"></span>My first paper, <a href="https://www.sciencedirect.com/science/article/pii/S1877050925028194" rel="external noopener">Beyond Major Floods</a>, was published at KES 2025, with a travel grant from the Danish Data Science Academy.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>2025</b></td>
+    <td><span class="tl-mark tl-award" aria-hidden="true"></span>Top 10 in the Danish National Championship in AI, this time competing alone against 50+ teams.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>Sep 2024</b></td>
+    <td><span class="tl-mark tl-research" aria-hidden="true"></span>Joined the <a href="https://www.sdu.dk/en/forskning/cis/laboratories/data-and-intelligence-lab" rel="external noopener">Data &amp; Intelligence Lab</a> at SDU as a student research assistant.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>2024</b></td>
+    <td><span class="tl-mark tl-award" aria-hidden="true"></span>Top 10 in the Danish National Championship in AI, in a small team against 50+ teams.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>2023</b></td>
+    <td><span class="tl-mark tl-edu" aria-hidden="true"></span>Started the BSc in Software Engineering at SDU in Sønderborg, Denmark, and won the SDU Case Competition.</td>
+  </tr>
+  <tr class="news-row tl-old">
+    <td><b>2021</b></td>
+    <td><span class="tl-mark tl-award" aria-hidden="true"></span>Received a formal commendation and a performance bonus from the Bundeswehr (German Navy), for my work as HR team lead for more than 600 soldiers.</td>
   </tr>
 </table>
+<p class="tl-toggle-wrap" hidden><button type="button" class="tl-toggle" aria-expanded="false" aria-controls="timeline-table">See all &rarr;</button></p>
+<script>
+  (function () {
+    var table = document.getElementById('timeline-table');
+    var wrap = document.querySelector('.tl-toggle-wrap');
+    var btn = wrap.querySelector('.tl-toggle');
+    if (!table.querySelector('.tl-old')) return;
+    function set(open) {
+      table.classList.toggle('tl-collapsed', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.innerHTML = open ? 'Show less &uarr;' : 'See all &rarr;';
+    }
+    wrap.hidden = false;
+    set(false);
+    btn.addEventListener('click', function () { set(table.classList.contains('tl-collapsed')); });
+  })();
+</script>
 
 <!-- =================================================================
-     Talks, Teaching and Service, with Press as a sub-list
+     Talks, Teaching and Service
      ================================================================= -->
 <a id="talks"></a><a id="teaching"></a><a id="service"></a>
-<h2>Talks, Teaching and Service</h2>
+<h2 class="sec sec-talks">Talks, Teaching and Service</h2>
 <table width="100%" cellspacing="0" cellpadding="0" border="0" class="awards-table">
   <tr class="award-row">
     <td><b>Feb 2026</b></td>
@@ -275,30 +331,11 @@
   </tr>
 </table>
 
-<a id="featured"></a>
-<h3>Press</h3>
-<table width="100%" cellspacing="0" cellpadding="0" border="0" class="awards-table">
-  <tr class="award-row">
-    <td><b>Oct 2026</b></td>
-    <td>
-      <span class="award-name"><a href="https://www.sdu.dk/en/om-sdu/fakulteterne/teknik/nyt_fra_det_tekniske_fakultet/han-kom-for-at-bygge-en-app-og-blev-forsker" rel="external noopener">He came to build an app and became a researcher</a></span> &mdash;
-      feature article, <span class="paper-venue">Faculty of Engineering, University of Southern Denmark</span>.
-    </td>
-  </tr>
-  <tr class="award-row">
-    <td><b>Oct 2026</b></td>
-    <td>
-      <span class="award-name"><a href="https://www.sonderborgnyt.dk/fra-ivaerksaetterdroem-til-international-forskning-i-kunstig-intelligens/" rel="external noopener" lang="da">Fra iværksætterdrøm til international forskning i kunstig intelligens</a></span> &mdash;
-      <span class="paper-venue">SønderborgNYT</span> (in Danish).
-    </td>
-  </tr>
-</table>
-
 <!-- =================================================================
      Awards
      ================================================================= -->
 <a id="awards"></a>
-<h2>Awards</h2>
+<h2 class="sec sec-awards">Awards</h2>
 <table width="100%" cellspacing="0" cellpadding="0" border="0" class="awards-table">
   <tr class="award-row">
     <td><b>2026</b></td>
@@ -367,14 +404,43 @@
     <td><b>2021</b></td>
     <td>
       <span class="award-name">Formal Recognition for Exemplary Service</span> &mdash;
-      from the <span class="paper-venue">Bundeswehr (German Navy)</span>, for my work as HR team lead for more than 600 soldiers.
+      commended by the <span class="paper-venue">Bundeswehr (German Navy)</span> for setting a benchmark in dedication and professionalism for enlisted personnel, as HR team lead for more than 600 soldiers.
     </td>
   </tr>
   <tr class="award-row">
     <td><b>2021</b></td>
     <td>
       <span class="award-name">Performance Bonus for Outstanding Achievement</span> &mdash;
-      from the <span class="paper-venue">Bundeswehr</span>, for the same role.
+      from the <span class="paper-venue">Bundeswehr</span>, for sustained excellence and independent handling of complex tasks in the same role.
+    </td>
+  </tr>
+</table>
+
+<!-- =================================================================
+     Featured (press)
+     ================================================================= -->
+<a id="featured"></a>
+<h2 class="sec sec-press">Featured</h2>
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="awards-table">
+  <tr class="award-row">
+    <td><b>Oct 2026</b></td>
+    <td>
+      <span class="award-name"><a href="https://www.sdu.dk/en/om-sdu/fakulteterne/teknik/nyt_fra_det_tekniske_fakultet/han-kom-for-at-bygge-en-app-og-blev-forsker" rel="external noopener">He came to build an app and became a researcher</a></span> &mdash;
+      feature article, <span class="paper-venue">Faculty of Engineering, University of Southern Denmark</span>.
+    </td>
+  </tr>
+  <tr class="award-row">
+    <td><b>Oct 2026</b></td>
+    <td>
+      <span class="award-name"><a href="https://www.sonderborgnyt.dk/fra-ivaerksaetterdroem-til-international-forskning-i-kunstig-intelligens/" rel="external noopener" lang="da">Fra iværksætterdrøm til international forskning i kunstig intelligens</a></span> &mdash;
+      <span class="paper-venue">SønderborgNYT</span> (in Danish).
+    </td>
+  </tr>
+  <tr class="award-row">
+    <td><b>Nov 2023</b></td>
+    <td>
+      <span class="award-name"><a href="https://www.sonderborgnyt.dk/virksomheden-we-use-fik-god-hjaelp-gennem-sdu-konkurrence/" rel="external noopener" lang="da">Virksomheden WeUse fik god hjælp gennem SDU-konkurrence</a></span> &mdash;
+      <span class="paper-venue">SønderborgNYT</span> (in Danish), on our winning team at the SDU Case Competition.
     </td>
   </tr>
 </table>
@@ -383,6 +449,11 @@
      Footer: Jon Barron credit
      ================================================================= -->
 <footer class="site-footer">
+  <blockquote class="footer-quote">
+    <p>&ldquo;What I cannot create, I do not understand.&rdquo;</p>
+    <cite>Richard Feynman</cite>
+    <p class="quote-reply">With deep learning, we now create what we do not understand.</p>
+  </blockquote>
   <p class="credit">
     Page layout adapted from
     <a href="https://jonbarron.info/" rel="external noopener">jonbarron.info</a>
@@ -390,7 +461,7 @@
     <a href="https://github.com/jonbarron/jonbarron.github.io" rel="external noopener">jonbarron/jonbarron.github.io</a>),
     used with thanks.
   </p>
-  <p class="page-updated">Last updated 5 December 2026.</p>
+  <p class="page-updated">Last updated 6 December 2026.</p>
 </footer>
 
 <script>
